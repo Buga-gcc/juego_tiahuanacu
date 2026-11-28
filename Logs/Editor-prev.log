@@ -1,0 +1,906 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 16088)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 7632)
+VBCSCompiler prewarm took 120.49 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.7f1 (b22767f04f04) revision 11675495'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-gabri" at "2026-11-26T14:05:44.7751492Z"
+OS: 'Windows 11  (10.0.26200) Core' Language: 'es' Physical Memory: 16121 MB
+BatchMode: 0, IsHumanControllingUs: 1, StartBugReporterOnCrash: 1, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-11-26T14:05:44Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 15096, path: "C:/Program Files/WindowsApps/UnityTechnologies.UnityHub_4.0.2.65535_x64__2vrhnee42bhxm/app/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              8ab2cee8217e44059b1f79ba0473a3e8
+  Correlation Id:          22c1e343f20bbbfc7c8a0f1c275a341d
+  External correlation Id: 4421984572698757330
+  Machine Id:              76ZNf18rMpyIBJ7AK1VNK5xVDsA=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-gabri" (connect: 0.00s, validation: 0.00s, handshake: 0.19s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-gabri-notifications" at "2026-11-26T14:05:44.9703527Z"
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token tQ2sLSLLGP...
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4674275503532-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.21s
+
+COMMAND LINE ARGUMENTS:
+E:/Unity/Editor/Unity.exe
+-projectpath
+D:\Proyecto Multimedia\CoinAdventure3D
+-acceptSoftwareTermsForThisRunOnly
+-useHub
+-hubIPC
+-cloudEnvironment
+production
+-licensingIpc
+LicenseClient-gabri
+-hubSessionId
+2486eb04-e00d-463c-9881-ed155a0da84b
+-accessToken
+tQ2sLSLLGPQIgLyzFm2e_CrVHFfIYm3gOFuBGunBnCU004f
+Successfully changed project path to: D:\Proyecto Multimedia\CoinAdventure3D
+D:/Proyecto Multimedia/CoinAdventure3D
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Player connection [15496]  Target information:
+
+Player connection [15496]  * "[IP] 26.176.126.126 [Port] 55504 [Flags] 2 [Guid] 3058237320 [EditorId] 3058237320 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-PSR83KV) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [15496]  * "[IP] 172.24.5.187 [Port] 55504 [Flags] 2 [Guid] 3058237320 [EditorId] 3058237320 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-PSR83KV) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [15496] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [15496] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-14884" after 0.3 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: b1ca6e988fd4496c53ff01f9955cd922
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - E:/Unity/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = D:/Proyecto Multimedia/CoinAdventure3DUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.7f1 (b22767f04f04)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path E:/Unity/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/Proyecto Multimedia/CoinAdventure3D/Assets
+[D3D12 Device Filter] Vendor Name: Intel
+[D3D12 Device Filter] Device Name: Intel(R) Iris(R) Xe Graphics
+[D3D12 Device Filter] Driver Version: 31.0.101.5333
+[D3D12 Device Filter] Feature Level: 12.1
+[D3D12 Device Filter] Graphics Memory: 8060 MB
+[D3D12 Device Filter] Processor Count: 12
+[D3D12 Device Filter] Device Type: Integrated
+[D3D12 Device Filter] D3D12 API denied by user filter: {"Vendor": "Intel", "Device Type:": Integrated}
+GfxDevice: creating device client; kGfxThreadingModeThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: Intel(R) Iris(R) Xe Graphics (ID=0x46a8)
+    Vendor:   Intel
+    VRAM:     8060 MB
+    Driver:   31.0.101.5333
+Initialize mono
+Mono path[0] = 'E:/Unity/Editor/Data/Managed'
+Mono path[1] = 'E:/Unity/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'E:/Unity/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'E:/Unity/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56884
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: E:/Unity/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.376169 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  3.916 seconds
+Domain Reload Profiling: 8634ms
+	BeginReloadAssembly (646ms)
+		CreateAndSetChildDomain (17ms)
+	RebuildCommonClasses (19ms)
+	RebuildNativeTypeToScriptingClass (480ms)
+	initialDomainReloadingComplete (784ms)
+	LoadAllAssembliesAndSetupDomain (2786ms)
+		LoadAssemblies (617ms)
+		TypeCache.Refresh (2601ms)
+			TypeCache.ScanAssembly (2229ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (3918ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			BeforeProcessingInitializeOnLoad (197ms)
+			ProcessInitializeOnLoadAttributes (151ms)
+			ProcessInitializeOnLoadMethodAttributes (2094ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 58 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.collab-proxy@2.13.6 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.collab-proxy@4628d2ba6ea4)
+    com.unity.ide.rider@3.1.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.28 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.ide.visualstudio@b5edea5f33f4)
+    com.unity.inputsystem@1.20.1 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.inputsystem@2436e68c60c4)
+    com.unity.pipeline@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.pipeline@178b93997022)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.searcher@4.9.5 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.6.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.render-pipelines.universal@ffe395a3a1d1)
+    com.unity.ugui@2.6.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.ugui@eb824e41fbc7)
+    com.unity.modules.accessibility@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.render-pipelines.core@17.6.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.render-pipelines.core@13460d8ea9e5)
+    com.unity.shadergraph@17.6.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.shadergraph@8b7e693cdbfe)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.test-framework@1.8.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.test-framework@ee3fe9477490)
+    com.unity.graph-authoring@1.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.collections@4920e8897b5a)
+    com.unity.ext.nunit@2.1.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.test-framework.performance@6.6.0 (location: D:\Proyecto Multimedia\CoinAdventure3D\Library\PackageCache\com.unity.test-framework.performance@e8b39e3ef3d9)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.05 seconds
+Starting: E:\Unity\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/Proyecto Multimedia/CoinAdventure3D
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "E:\Unity\Editor\Data\NetStandard\Extensions\2.0.0\System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "E:\Unity\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "E:\Unity\Editor\Data\NetStandard\compat\2.1.0\shims\netfx\System.ComponentModel.Composition.dll" in favor of "E:\Unity\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll"
+ExitCode: 0 Duration: 0s984ms
+[684/868    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.92 seconds), 1 items updated, 868 evaluated
+AssetDatabase: script compilation time: 4.153402s
+Total cache size 83008548
+Total cache size after purge 83008548, took 00:00:00.3606407
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 128.11 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+Start HTTP server: port:7800
+Pipeline: Descriptor written to D:\Proyecto Multimedia\CoinAdventure3D\Library\Pipeline\.unity-pipeline-port
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.348 seconds
+Domain Reload Profiling: 8245ms
+	BeginReloadAssembly (553ms)
+		DisableScriptedObjects (113ms)
+		CreateAndSetChildDomain (93ms)
+	RebuildCommonClasses (20ms)
+	RebuildNativeTypeToScriptingClass (41ms)
+	initialDomainReloadingComplete (149ms)
+	LoadAllAssembliesAndSetupDomain (5133ms)
+		LoadAssemblies (4329ms)
+		TypeCache.Refresh (582ms)
+			TypeCache.ScanAssembly (558ms)
+		AnalyzeDomain (103ms)
+			BuildScriptInfoCaches (96ms)
+			ResolveRequiredComponents (4ms)
+	FinalizeReload (2349ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (189ms)
+			ProcessInitializeOnLoadAttributes (828ms)
+			ProcessInitializeOnLoadMethodAttributes (148ms)
+			AfterProcessingInitializeOnLoad (3ms)
+		AwakeInstancesAfterBackupRestoration (36ms)
+Starting new worker id: 0 with log in D:/Proyecto Multimedia/CoinAdventure3D/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=0088daa2b88c2974ab7a4e96e57031d3): Total: 41.054 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=12683 ms
+		Asset DB Callback time: managed=55 ms, native=84 ms
+		Scripting: domain reloads=1, domain reload time=24028 ms, compile time=4156 ms, other=45 ms
+		Project Asset Count: scripts=1152, non-scripts=2145
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 109.642ms
+	ApplyChangesToAssetFolders: 1.280ms
+	Scan: 248.537ms
+	Collect global state as custom dependencies: 69.048ms
+	CategorizeScriptCompilationAssets: 2274.763ms
+	ProcessAssetsWithTransientArtifactChanges: 73.611ms
+	CategorizeAssets: 69.086ms
+	CompileScripts: 4156.048ms
+	ImportOutOfDateAssets: 2505.351ms (2487.449ms without children)
+		ReloadNativeAssets: 0.051ms
+		UnloadImportedAssets: 1.150ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.736ms
+		ImportSchedulerStart: 15.960ms
+	PostProcessAllAssets: 55.897ms
+		MonoPostProcessAllAssets: 55.793ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 23.975ms
+			SyncVS.PostprocessSyncProject 5.130ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.412ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.371ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.272ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 1.019ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.843ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.406ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.401ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.297ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.295ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.217ms
+	UnloadStreamsBegin: 2.318ms
+	PersistCurrentRevisions: 0.167ms
+	GenerateScriptTypeHashes: 1.706ms
+	GenerateScriptTypeSerializationHashes: 3.192ms
+	Untracked: 31399.323ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.10 seconds
+Scanning for USB devices : 2.575ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-El misterio de Tiwanaku
+Unloading 70 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Scenes/MainScene.unity'
+	Deserialize:            144.413 ms
+	Integration:            170.344 ms
+	Integration of assets:  3.928 ms
+	Thread Wait Time:       -0.033 ms
+	Total Operation Time:   318.652 ms
+Unloading 5010 unused Assets / (10.2 MB). Loaded Objects now: 10535.
+Memory consumption went from 424.5 MB to 414.3 MB.
+Total: 15.113300 ms (FindLiveObjects: 0.975300 ms CreateObjectMapping: 0.384300 ms MarkObjects: 8.691000 ms  DeleteObjects: 4.444900 ms)
+
+[LAYOUT] About to load UserSettings\Layouts\default-6000.dwlt, keepMainWindow=False
+[LAYOUT] About to save layout D:\Proyecto Multimedia\CoinAdventure3D\UserSettings\Layouts\default-6000.dwlt
+[LAYOUT] About to save layout C:/Users/gabri/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
+[MODES] ModeService[default].InitializeCurrentMode
+[MODES] ModeService[default].RaiseModeChanged(default, default)
+<RI> Initializing input.
+Using Windows.Gaming.Input
+[Project] Loading completed in 72.380 seconds
+	Project init time: 				69.662 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.265 seconds
+		Asset Database init time: 		2.559 seconds
+		Global illumination init time: 	0.025 seconds
+		Assemblies load time: 			20.136 seconds
+		Unity extensions init time: 	0.036 seconds
+		Asset Database refresh time: 	41.054 seconds
+	Scene opening time: 			2.183 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1795702016776,"processId":14884,"projectLoad":72.3803544,"projectInit":69.6619097,"templateInit":0.0,"packageManagerInit":0.2652731,"assetDatabaseInit":2.558895,"globalIlluminationInit":0.0247864,"assembliesLoad":20.1356115,"unityExtensionsInit":0.0355625,"assetDatabaseRefresh":41.0544201,"sceneOpening":2.1828345}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1795702016777,"processId":14884,"editorVersion":"6000.6.7f1 (b22767f04f04)","branch":"6000.6/staging","buildType":"Release","platform":"Windows"}
+Scanning for USB devices : 2.609ms
+Scanning for USB devices : 2.617ms
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Created GICache directory at C:/Users/gabri/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.079s, timestamps: [75.076 - 75.155]
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "tQ2sLSLL"... (expires: 2026-11-26T16:04:59Z)
+UPID Received '86a52310-3404-420f-b338-d403d7871ff3'.
+Worker ready: AssetImportWorkerHW0 0
+[Licensing::Client] Successfully resolved entitlement details
+TrimDiskCacheJob: Current cache size 0mb
+Start Indexing on Editor startup
+[Indexing] Starting Initial Indexing for Assets
+Asset Pipeline Refresh (id=f39d57c9edbd8e647b4016d189e7b765): Total: 0.182 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Entering Playmode with Reload Domain disabled.
+If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            28.928 ms
+	Integration:            93.566 ms
+	Integration of assets:  0.045 ms
+	Thread Wait Time:       0.004 ms
+	Total Operation Time:   122.543 ms
+[GameManager] ¡Chakana recogida! Total: 1/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 2/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 3/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 4/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 5/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 6/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 7/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 8/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[PlayerHealth] Daño recibido (-1). Vidas restantes: 2/3
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.PlayerHealth:TakeDamage (int) (at Assets/Scripts/PlayerHealth.cs:101)
+CoinAdventure3D.Enemy:TryHitPlayer (UnityEngine.Collider) (at Assets/Scripts/Enemy.cs:141)
+CoinAdventure3D.Enemy:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Enemy.cs:109)
+
+(Filename: Assets/Scripts/PlayerHealth.cs Line: 101)
+
+[Checkpoint] Punto de control activado.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.Checkpoint:Activate (CoinAdventure3D.PlayerHealth) (at Assets/Scripts/Checkpoint.cs:69)
+CoinAdventure3D.Checkpoint:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Checkpoint.cs:50)
+
+(Filename: Assets/Scripts/Checkpoint.cs Line: 69)
+
+[GameManager] ¡Chakana recogida! Total: 9/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 10/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[Checkpoint] Punto de control activado.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.Checkpoint:Activate (CoinAdventure3D.PlayerHealth) (at Assets/Scripts/Checkpoint.cs:69)
+CoinAdventure3D.Checkpoint:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Checkpoint.cs:50)
+
+(Filename: Assets/Scripts/Checkpoint.cs Line: 69)
+
+[GameManager] ¡Chakana recogida! Total: 11/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 12/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 13/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 14/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 15/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 16/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[Checkpoint] Punto de control activado.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.Checkpoint:Activate (CoinAdventure3D.PlayerHealth) (at Assets/Scripts/Checkpoint.cs:69)
+CoinAdventure3D.Checkpoint:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Checkpoint.cs:50)
+
+(Filename: Assets/Scripts/Checkpoint.cs Line: 69)
+
+[GameManager] ¡Chakana recogida! Total: 17/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 18/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 19/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Chakana recogida! Total: 20/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+[GameManager] ¡Nivel completado! Chakanas: 20/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:LevelCompleted () (at Assets/Scripts/GameManager.cs:202)
+CoinAdventure3D.Goal:Trigger () (at Assets/Scripts/Goal.cs:40)
+CoinAdventure3D.Goal:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Goal.cs:26)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 202)
+
+[GameManager] Reiniciando la partida...
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:RestartGame () (at Assets/Scripts/GameManager.cs:230)
+CoinAdventure3D.GameManager:Update () (at Assets/Scripts/GameManager.cs:130)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 230)
+
+Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 9.679100 ms
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            21.065 ms
+	Integration:            37.039 ms
+	Integration of assets:  0.002 ms
+	Thread Wait Time:       8.181 ms
+	Total Operation Time:   66.287 ms
+Unloading 83 unused Assets / (17.4 MB). Loaded Objects now: 11712.
+Memory consumption went from 0.59 GB to 0.58 GB.
+Total: 33.133100 ms (FindLiveObjects: 1.174800 ms CreateObjectMapping: 0.281600 ms MarkObjects: 24.928600 ms  DeleteObjects: 6.094300 ms)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            15.437 ms
+	Integration:            26.463 ms
+	Integration of assets:  0.025 ms
+	Thread Wait Time:       0.206 ms
+	Total Operation Time:   42.130 ms
+Unloading 0 unused Assets / (172.6 KB). Loaded Objects now: 11570.
+Memory consumption went from 0.57 GB to 0.57 GB.
+Total: 26.221000 ms (FindLiveObjects: 1.185200 ms CreateObjectMapping: 0.176200 ms MarkObjects: 24.332500 ms  DeleteObjects: 0.035800 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+Scanning for USB devices : 1.986ms
+Scanning for USB devices : 3.751ms
+Scanning for USB devices : 1.777ms
+Scanning for USB devices : 2.149ms
+Scanning for USB devices : 3.550ms
+Scanning for USB devices : 3.183ms
+Scanning for USB devices : 2.527ms
+Scanning for USB devices : 2.093ms
+Scanning for USB devices : 2.155ms
+Scanning for USB devices : 2.131ms
+Scanning for USB devices : 2.609ms
+Scanning for USB devices : 2.532ms
+Scanning for USB devices : 1.687ms
+Scanning for USB devices : 1.763ms
+Scanning for USB devices : 1.620ms
+Scanning for USB devices : 1.596ms
+Scanning for USB devices : 1.751ms
+Asset Pipeline Refresh (id=e41dcb8042f8c42408cd710035b5298f): Total: 0.026 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Entering Playmode with Reload Domain disabled.
+If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            14.733 ms
+	Integration:            31.563 ms
+	Integration of assets:  0.015 ms
+	Thread Wait Time:       0.011 ms
+	Total Operation Time:   46.322 ms
+[GameManager] ¡Chakana recogida! Total: 1/24
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+CoinAdventure3D.GameManager:AddCoin (int) (at Assets/Scripts/GameManager.cs:142)
+CoinAdventure3D.Coin:Collect () (at Assets/Scripts/Coin.cs:86)
+CoinAdventure3D.Coin:OnTriggerEnter (UnityEngine.Collider) (at Assets/Scripts/Coin.cs:65)
+
+(Filename: Assets/Scripts/GameManager.cs Line: 142)
+
+Unloading 8 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            13.199 ms
+	Integration:            25.377 ms
+	Integration of assets:  0.013 ms
+	Thread Wait Time:       0.056 ms
+	Total Operation Time:   38.645 ms
+Unloading 3 unused Assets / (87.4 KB). Loaded Objects now: 11573.
+Memory consumption went from 0.57 GB to 0.57 GB.
+Total: 22.467500 ms (FindLiveObjects: 1.317900 ms CreateObjectMapping: 0.332800 ms MarkObjects: 20.143200 ms  DeleteObjects: 0.168300 ms)
+
+[Licensing::Client] Successfully resolved entitlement details
+Asset Pipeline Refresh (id=30471fc622302a448994ca0655426165): Total: 0.092 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Asset Pipeline Refresh (id=161636a2c99fd594c9c6f5d44e1d79d0): Total: 0.008 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Asset Pipeline Refresh (id=d8eb74ca8e281c645b1ba9ac57b1187a): Total: 0.012 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Asset Pipeline Refresh (id=56d19b518cf648c41ade9b06c2ecb36b): Total: 0.011 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Asset Pipeline Refresh (id=8348df786cd05de40a90126c096ddbb6): Total: 0.008 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+Asset Pipeline Refresh (id=3b3d8ecb591ba9845b7d394a4f37a42b): Total: 0.009 seconds - Initiated by RefreshV2(AllowForceSynchronousImport)
+MonoPathRemapper: Attempts to remap: 31318; Successful remaps: 15116
+Serialized file version minimum: 23, current 23
+[LAYOUT] About to save layout D:\Proyecto Multimedia\CoinAdventure3D\UserSettings\Layouts\default-6000.dwlt
+[LAYOUT] About to save layout C:/Users/gabri/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
+Pipeline Server stopped
+Importing 'GUID: 00000000000000009000000000000000 - Path: ProjectSettings/QualitySettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000009000000000000000' -> (Import Result ID: '4c4863529adc9ac14970731e8a5da60e') in 0.026 seconds [static dependencies only]. Details - ImportResultOutputID=2a108b3da874f726c62fbe5f12be4a8a DependenciesID=e27b047e3559935d81d11e8d5dd7411e StaticDependenciesID=a4661aca7a2be7b6d5e28438e344ffeb 
+Refreshing native plugins compatible for Editor in 4.04 ms, found 3 plugins.
+
+Asset Pipeline Refresh (id=4f393d5c59cf7534788f85ad93cbf2d1): Total: 0.684 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=7 ms, native=376 ms
+		Asset DB Callback time: managed=144 ms, native=155 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=1152, non-scripts=2145
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 1
+	ApplyChangesToAssetFolders: 0.340ms
+	Scan: 324.114ms
+	Collect global state as custom dependencies: 0.740ms
+	ProcessAssetsWithTransientArtifactChanges: 1.368ms
+	CategorizeAssets: 4.355ms
+	ImportOutOfDateAssets: 44.299ms (0.439ms without children)
+		ImportManagerImport: 38.524ms (2.896ms without children)
+			UpdateCategorizedAssets: 0.059ms
+		ReloadNativeAssets: 0.249ms
+		UnloadImportedAssets: 0.347ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.099ms
+		ImportSchedulerStart: 3.634ms
+	PostProcessAllAssets: 289.817ms
+		XRBuildSystem.XRAssetImported 138.639ms
+		PostProcessCallbackCreateDeferredMaterials 0.746ms
+		VCAutoAddAssetPostprocess 0.273ms
+		ObjectImages.AssetImported 0.062ms
+		ShaderAssetModifiedCallback 0.052ms
+		MonoPostProcessAllAssets: 144.930ms
+			AssetPostprocessor.OnPostprocessAllAssets 53.720ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 25.929ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 9.394ms
+			PostProcessor.OnPostprocessAllAssets 8.438ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 6.442ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 4.012ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 3.128ms
+			SyncVS.PostprocessSyncProject 2.692ms
+			MaterialPostprocessor.OnPostprocessAllAssets 2.591ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 2.571ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 2.031ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 1.938ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 1.775ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 1.554ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 1.370ms
+			AssetChangedListener.OnPostprocessAllAssets 1.305ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 1.152ms
+			AssetEvents.OnPostprocessAllAssets 1.141ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.774ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.586ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 0.577ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.504ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.253ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.190ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.150ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.146ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.076ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.070ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.056ms
+	PostAssetChangesProfiler: 11.169ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.369ms
+	PersistCurrentRevisions: 0.345ms
+	Untracked: 7.323ms
+
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+[Licensing::IpcConnector] LicenseClient-gabri-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-gabri channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 0000000000000674, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000033DC, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000000674, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000033DC, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3300
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1795704592221,"processId":14884,"allocatedMemory":16388409,"memoryLabels":[{"Default":195828},{"Permanent":15516},{"NewDelete":70701},{"Thread":4197984},{"Manager":820253},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":854133},{"Material":132},{"GfxDevice":55968},{"Animation":952},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":18368},{"Input":45280},{"JobScheduler":256},{"TextLib":26482},{"Mono":48},{"MonoCode":64},{"ScriptingNativeRuntime":1326592},{"BaseObject":50064},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":28176},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":486704},{"StaticString":3808},{"Utility":2674426},{"Curl":48},{"PoolAlloc":2360},{"AI":80},{"TypeTree":14869},{"ScriptManager":12656},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8296},{"CloudService":7152},{"WebRequest":4522},{"VR":49650},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"NativeArray":540},{"Camera":729},{"Secure":265},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":768},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14456},{"Identifiers":7152},{"EntityIdStore":33088},{"Gui":189},{"EditorUtility":383995},{"VersionControl":8},{"Undo":931},{"AssetDatabase":4518797},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":36951},{"Upm":1988},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":260},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3558},{"Windowing":456},{"Licensing":12805},{"AssetReference":32},{"IPCStream":32}]}

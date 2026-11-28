@@ -1,0 +1,386 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+namespace CoinAdventure3D
+{
+    /// <summary>
+    /// Administrador central del juego (GameManager).
+    /// Controla la puntuación de chakanas, las vidas del jugador, la pantalla Game Over,
+    /// el mensaje de victoria y el reinicio de la partida.
+    /// </summary>
+    public class GameManager : MonoBehaviour
+    {
+        public static GameManager Instance { get; private set; }
+
+        [Header("Puntuación de Chakanas")]
+        [Tooltip("Cantidad actual de chakanas recogidas.")]
+        [SerializeField] private int currentCoins = 0;
+
+        [Tooltip("Total de chakanas existentes en el nivel. Si es 0, se calcula automáticamente al iniciar.")]
+        [SerializeField] private int totalCoins = 0;
+
+        [Header("Vidas del Jugador")]
+        [Tooltip("Vidas restantes del jugador.")]
+        [SerializeField] private int currentLives = 3;
+
+        [Header("Interfaz de Usuario")]
+        [Tooltip("Texto (UI clásica) para mostrar la puntuación de chakanas.")]
+        [SerializeField] private Text scoreText;
+
+        [Tooltip("Texto (UI clásica) para mostrar las vidas restantes.")]
+        [SerializeField] private Text livesText;
+
+        [Tooltip("Texto opcional de TextMeshPro para las chakanas.")]
+#pragma warning disable 0649 // Se asigna desde el Inspector
+        [SerializeField] private TextMeshProUGUI tmpScoreText;
+
+        [Tooltip("Texto opcional de TextMeshPro para las vidas.")]
+        [SerializeField] private TextMeshProUGUI tmpLivesText;
+#pragma warning restore 0649
+
+        [Header("Pantalla Game Over")]
+        [Tooltip("Panel emergente que se muestra al perder todas las vidas.")]
+        [SerializeField] private GameObject gameOverPanel;
+
+        [Tooltip("Botón para reiniciar la partida desde la pantalla de Game Over.")]
+        [SerializeField] private Button restartButton;
+
+        [Header("Mensajes de Victoria")]
+        [Tooltip("Banner que se muestra al recuperar todas las chakanas.")]
+        [SerializeField] private GameObject victoryMessage;
+
+        [Header("Pantalla de Nivel Completado")]
+        [Tooltip("Panel que se muestra al abrir la Puerta del Sol.")]
+        [SerializeField] private GameObject levelCompletePanel;
+
+        [Tooltip("Botón de reinicio de la pantalla de nivel completado.")]
+        [SerializeField] private Button levelCompleteRestartButton;
+
+        [Tooltip("Texto con el resumen de chakanas al completar el nivel.")]
+        [SerializeField] private Text levelCompleteCoinsText;
+
+        [Header("Reinicio Rápido")]
+        [Tooltip("Permite reiniciar con R/Enter (teclado) o Start/A (mando) tras el Game Over o al completar el nivel.")]
+        [SerializeField] private bool allowKeyboardRestart = true;
+
+        private bool isGameOver;
+        private bool isLevelComplete;
+        private bool hasWon;
+
+        public int CurrentCoins => currentCoins;
+        public int TotalCoins => totalCoins;
+        public int CurrentLives => currentLives;
+        public bool IsGameOver => isGameOver;
+        public bool IsLevelComplete => isLevelComplete;
+        public bool HasWon => hasWon;
+
+        private void Awake()
+        {
+            // Patrón Singleton para acceso global
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+        }
+
+        private void Start()
+        {
+            Time.timeScale = 1.0f; // Asegurar tiempo normal al iniciar
+
+            // Contabilizar automáticamente el total de chakanas si no se definió en el Inspector
+            if (totalCoins <= 0)
+            {
+                Coin[] coinsInScene = FindObjectsByType<Coin>(FindObjectsInactive.Exclude);
+                totalCoins = coinsInScene != null ? coinsInScene.Length : 0;
+            }
+
+            if (victoryMessage != null)
+            {
+                victoryMessage.SetActive(false);
+            }
+
+            if (gameOverPanel != null)
+            {
+                gameOverPanel.SetActive(false);
+            }
+
+            if (levelCompletePanel != null)
+            {
+                levelCompletePanel.SetActive(false);
+            }
+
+            RegisterRestartButtons();
+
+            UpdateUI();
+            UpdateLivesUI();
+        }
+
+        private void Update()
+        {
+            if ((isGameOver || isLevelComplete) && allowKeyboardRestart && RestartRequested())
+            {
+                RestartGame();
+            }
+        }
+
+        /// <summary>
+        /// Añade puntos por cada chakana recogida y actualiza el HUD.
+        /// </summary>
+        public void AddCoin(int amount = 1)
+        {
+            if (amount <= 0) return;
+
+            currentCoins += amount;
+            Debug.Log($"[GameManager] ¡Chakana recogida! Total: {currentCoins}/{totalCoins}");
+
+            UpdateUI();
+
+            if (totalCoins > 0 && currentCoins >= totalCoins)
+            {
+                OnAllCoinsCollected();
+            }
+        }
+
+        /// <summary>
+        /// Actualiza las vidas del jugador y refresca el contador en pantalla.
+        /// </summary>
+        public void UpdateLives(int lives)
+        {
+            currentLives = Mathf.Max(0, lives);
+            UpdateLivesUI();
+        }
+
+        /// <summary>
+        /// Muestra la pantalla de Game Over y pausa la física del juego.
+        /// </summary>
+        public void GameOver()
+        {
+            if (isGameOver) return;
+            isGameOver = true;
+
+            Debug.Log("[GameManager] ¡Game Over activado!");
+
+            if (victoryMessage != null)
+            {
+                victoryMessage.SetActive(false);
+            }
+
+            if (levelCompletePanel != null)
+            {
+                levelCompletePanel.SetActive(false);
+            }
+
+            if (gameOverPanel != null)
+            {
+                gameOverPanel.SetActive(true);
+            }
+
+            // Liberar el cursor para poder pulsar el botón de reinicio
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            Time.timeScale = 0.0f; // Pausar juego
+        }
+
+        /// <summary>
+        /// Finaliza el nivel al alcanzar la Puerta del Sol.
+        /// Muestra el panel de nivel completado y congela la partida.
+        /// </summary>
+        public void LevelCompleted()
+        {
+            if (isLevelComplete || isGameOver) return;
+            isLevelComplete = true;
+
+            Debug.Log($"[GameManager] ¡Nivel completado! Chakanas: {currentCoins}/{totalCoins}");
+
+            if (victoryMessage != null)
+            {
+                victoryMessage.SetActive(false);
+            }
+
+            if (levelCompleteCoinsText != null)
+            {
+                levelCompleteCoinsText.text = $"Chakanas: {currentCoins} / {totalCoins}";
+            }
+
+            if (levelCompletePanel != null)
+            {
+                levelCompletePanel.SetActive(true);
+            }
+
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            Time.timeScale = 0.0f;
+        }
+
+        /// <summary>
+        /// Reinicia la partida recargando la escena actual y restaurando el tiempo normal.
+        /// </summary>
+        public void RestartGame()
+        {
+            Debug.Log("[GameManager] Reiniciando la partida...");
+            Time.timeScale = 1.0f;
+
+            Scene activeScene = SceneManager.GetActiveScene();
+            if (activeScene.buildIndex >= 0)
+            {
+                SceneManager.LoadScene(activeScene.buildIndex);
+            }
+            else
+            {
+                // La escena no está en Build Settings (por ejemplo, al probar en el editor)
+                SceneManager.LoadScene(activeScene.name);
+            }
+        }
+
+        /// <summary>
+        /// Comprueba si el jugador pide reiniciar desde el Game Over con teclado o mando.
+        /// </summary>
+        private bool RestartRequested()
+        {
+#if ENABLE_INPUT_SYSTEM
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null &&
+                (keyboard.rKey.wasPressedThisFrame ||
+                 keyboard.enterKey.wasPressedThisFrame ||
+                 keyboard.numpadEnterKey.wasPressedThisFrame))
+            {
+                return true;
+            }
+
+            Gamepad gamepad = Gamepad.current;
+            if (gamepad != null &&
+                (gamepad.startButton.wasPressedThisFrame || gamepad.buttonSouth.wasPressedThisFrame))
+            {
+                return true;
+            }
+#endif
+
+#if ENABLE_LEGACY_INPUT_MANAGER
+            if (Input.GetKeyDown(KeyCode.R) || Input.GetKeyDown(KeyCode.Return))
+            {
+                return true;
+            }
+#endif
+
+            return false;
+        }
+
+        /// <summary>
+        /// Registra los botones de reinicio evitando listeners duplicados.
+        /// </summary>
+        private void RegisterRestartButtons()
+        {
+            RegisterRestartButton(restartButton);
+            RegisterRestartButton(levelCompleteRestartButton);
+        }
+
+        private void RegisterRestartButton(Button button)
+        {
+            if (button == null) return;
+
+            button.onClick.RemoveListener(RestartGame);
+            button.onClick.AddListener(RestartGame);
+        }
+
+        /// <summary>
+        /// Actualiza el texto de las chakanas en pantalla.
+        /// </summary>
+        private void UpdateUI()
+        {
+            string formattedText = totalCoins > 0
+                ? $"Chakanas: {currentCoins} / {totalCoins}"
+                : $"Chakanas: {currentCoins}";
+
+            if (scoreText != null)
+            {
+                scoreText.text = formattedText;
+            }
+
+            if (tmpScoreText != null)
+            {
+                tmpScoreText.text = formattedText;
+            }
+        }
+
+        /// <summary>
+        /// Actualiza el texto de vidas en pantalla.
+        /// </summary>
+        private void UpdateLivesUI()
+        {
+            string formattedLives = $"Vidas: {currentLives} \u2665";
+
+            if (livesText != null)
+            {
+                livesText.text = formattedLives;
+            }
+
+            if (tmpLivesText != null)
+            {
+                tmpLivesText.text = formattedLives;
+            }
+        }
+
+        private void OnAllCoinsCollected()
+        {
+            if (hasWon) return;
+            hasWon = true;
+
+            Debug.Log("[GameManager] ¡Felicidades! Has recuperado todas las chakanas del nivel.");
+
+            if (victoryMessage != null)
+            {
+                victoryMessage.SetActive(true);
+            }
+        }
+
+        public void SetScoreText(Text newScoreText)
+        {
+            scoreText = newScoreText;
+            UpdateUI();
+        }
+
+        public void SetLivesText(Text newLivesText)
+        {
+            livesText = newLivesText;
+            UpdateLivesUI();
+        }
+
+        public void SetGameOverPanel(GameObject panel, Button btn)
+        {
+            gameOverPanel = panel;
+            restartButton = btn;
+            RegisterRestartButtons();
+        }
+
+        public void SetLevelCompletePanel(GameObject panel, Button btn, Text coinsText)
+        {
+            levelCompletePanel = panel;
+            levelCompleteRestartButton = btn;
+            levelCompleteCoinsText = coinsText;
+            RegisterRestartButtons();
+        }
+
+        public void SetVictoryMessage(GameObject message)
+        {
+            victoryMessage = message;
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+    }
+}
