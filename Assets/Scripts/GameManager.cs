@@ -63,6 +63,8 @@ namespace CoinAdventure3D
 
         [Tooltip("Texto con el resumen de chakanas al completar el nivel.")]
         [SerializeField] private Text levelCompleteCoinsText;
+        [Header("Créditos finales")]
+        [SerializeField] private GameObject creditsPanel;
 
         [Header("Reinicio Rápido")]
         [Tooltip("Permite reiniciar con R/Enter (teclado) o Start/A (mando) tras el Game Over o al completar el nivel.")]
@@ -284,10 +286,14 @@ namespace CoinAdventure3D
         /// Finaliza el nivel al alcanzar la Puerta del Sol.
         /// Muestra el panel de nivel completado y congela la partida.
         /// </summary>
+
         public void LevelCompleted()
         {
             if (isLevelComplete || isGameOver) return;
+
             isLevelComplete = true;
+
+            // TRANSICIÓN DE MAINSCENE A LEVEL2
             if (SceneManager.GetActiveScene().name == "MainScene")
             {
                 Time.timeScale = 0f;
@@ -295,6 +301,38 @@ namespace CoinAdventure3D
                 return;
             }
 
+            // FINALIZACIÓN DEL SEGUNDO NIVEL: MOSTRAR CRÉDITOS
+            if (SceneManager.GetActiveScene().name == "Level2")
+            {
+                Debug.Log("[GameManager] ¡Juego completado! Mostrando créditos.");
+
+                if (victoryMessage != null)
+                {
+                    victoryMessage.SetActive(false);
+                }
+
+                if (levelCompletePanel != null)
+                {
+                    levelCompletePanel.SetActive(false);
+                }
+
+                if (creditsPanel != null)
+                {
+                    creditsPanel.SetActive(true);
+                }
+                else
+                {
+                    Debug.LogError("[GameManager] CreditsPanel no está asignado.");
+                }
+
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+
+                Time.timeScale = 0f;
+                return;
+            }
+
+            // COMPORTAMIENTO ORIGINAL PARA OTROS NIVELES
             Debug.Log($"[GameManager] ¡Nivel completado! Chakanas: {currentCoins}/{totalCoins}");
 
             if (victoryMessage != null)
@@ -317,6 +355,7 @@ namespace CoinAdventure3D
 
             Time.timeScale = 0.0f;
         }
+
 
         /// <summary>
         /// Reinicia la partida recargando la escena actual y restaurando el tiempo normal.
