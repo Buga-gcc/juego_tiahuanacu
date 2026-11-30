@@ -37,6 +37,12 @@ namespace CoinAdventure3D
         [Tooltip("Impulso vertical que recibe el jugador al pisar al enemigo.")]
         [SerializeField] private float stompBounceForce = 9f;
 
+        [Header("Recompensa")]
+        [Tooltip("Prefab de la chakana que suelta el enemigo al morir.")]
+        [SerializeField] private GameObject chakanaRewardPrefab;
+
+        [Tooltip("Altura a la que aparece la recompensa.")]
+        [SerializeField] private float rewardHeight = 1.2f;
         private Vector3 startPosition;
         private int direction;
         private bool isDead;
@@ -182,6 +188,19 @@ namespace CoinAdventure3D
             if (trigger != null)
             {
                 trigger.enabled = false;
+            }
+
+            // Generar chakana como recompensa
+            if (canBeStomped && chakanaRewardPrefab != null)
+            {
+                Vector3 rewardPosition =
+                    transform.position + Vector3.up * rewardHeight;
+
+                Instantiate(
+                    chakanaRewardPrefab,
+                    rewardPosition,
+                    Quaternion.identity
+                );
             }
 
             StartCoroutine(SquashRoutine());

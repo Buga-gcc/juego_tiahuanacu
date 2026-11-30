@@ -23,6 +23,11 @@ namespace CoinAdventure3D
         [Header("Puntuación")]
         [Tooltip("Puntos que otorga esta moneda al ser recogida.")]
         [SerializeField] private int coinValue = 1;
+        [Header("Tiempo de recolección")]
+        [Tooltip("Tiempo de espera antes de poder recoger la chakana.")]
+        [SerializeField] private float collectionDelay = 0f;
+
+        private float spawnTime;
 
         // Variables de control
         private Vector3 initialLocalPosition;
@@ -33,6 +38,7 @@ namespace CoinAdventure3D
 
         private void Awake()
         {
+            spawnTime = Time.time;
             coinCollider = GetComponent<Collider>();
             if (coinCollider != null)
             {
@@ -56,11 +62,22 @@ namespace CoinAdventure3D
 
         private void OnTriggerEnter(Collider other)
         {
-            // Evitar que se procese si ya fue recogida
+            TryCollect(other);
+        }
+
+        private void OnTriggerStay(Collider other)
+        {
+            TryCollect(other);
+        }
+
+        private void TryCollect(Collider other)
+        {
             if (isCollected || other == null) return;
 
-            // Comprobar si quien colisiona es el jugador (por etiqueta o por componente)
-            if (other.CompareTag("Player") || other.GetComponentInParent<PlayerMovement>() != null)
+            if (Time.time - spawnTime < collectionDelay) return;
+
+            if (other.CompareTag("Player") ||
+                other.GetComponentInParent<PlayerMovement>() != null)
             {
                 Collect();
             }
