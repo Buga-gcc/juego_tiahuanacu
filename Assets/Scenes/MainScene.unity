@@ -5428,6 +5428,9 @@ MonoBehaviour:
   moveSpeed: 2
   patrolDistance: 3
   initialDirection: -1
+  useCustomPatrolLimits: 1
+  minPatrolX: -12
+  maxPatrolX: 12
   damageAmount: 1
   canBeStomped: 1
   stompBounceForce: 9
@@ -8095,6 +8098,7 @@ GameObject:
   m_Component:
   - component: {fileID: 165871759}
   - component: {fileID: 165871760}
+  - component: {fileID: 165871761}
   m_Layer: 0
   m_Name: Brasero_Acertijo_Der_Light
   m_TagString: Untagged
@@ -8182,6 +8186,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &165871761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165871758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &168613452
 GameObject:
   m_ObjectHideFlags: 0
@@ -10258,6 +10291,7 @@ GameObject:
   m_Component:
   - component: {fileID: 226395367}
   - component: {fileID: 226395368}
+  - component: {fileID: 226395369}
   m_Layer: 0
   m_Name: Brasero_Acertijo_Izq_Light
   m_TagString: Untagged
@@ -10345,6 +10379,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &226395369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226395366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &232561675
 GameObject:
   m_ObjectHideFlags: 0
@@ -14495,6 +14558,9 @@ MonoBehaviour:
   moveSpeed: 1.8
   patrolDistance: 2
   initialDirection: 1
+  useCustomPatrolLimits: 0
+  minPatrolX: -12
+  maxPatrolX: 12
   damageAmount: 1
   canBeStomped: 0
   stompBounceForce: 9
@@ -21839,6 +21905,7 @@ GameObject:
   m_Component:
   - component: {fileID: 503721748}
   - component: {fileID: 503721749}
+  - component: {fileID: 503721750}
   m_Layer: 0
   m_Name: Brasero_Izq_Light
   m_TagString: Untagged
@@ -21926,6 +21993,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &503721750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503721747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &506392662
 GameObject:
   m_ObjectHideFlags: 0
@@ -23118,7 +23214,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 52
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -23393,7 +23489,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 52
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -49943,6 +50039,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1049576834}
   - component: {fileID: 1049576835}
+  - component: {fileID: 1049576836}
   m_Layer: 0
   m_Name: Brasero_Der_Light
   m_TagString: Untagged
@@ -50030,6 +50127,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &1049576836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049576833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1050939015
 GameObject:
   m_ObjectHideFlags: 0
@@ -73568,7 +73694,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 52
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -82128,6 +82254,9 @@ MonoBehaviour:
   moveSpeed: 2.4
   patrolDistance: 2
   initialDirection: -1
+  useCustomPatrolLimits: 0
+  minPatrolX: -12
+  maxPatrolX: 12
   damageAmount: 1
   canBeStomped: 1
   stompBounceForce: 9
@@ -85303,6 +85432,9 @@ MonoBehaviour:
   moveSpeed: 1.8
   patrolDistance: 2
   initialDirection: -1
+  useCustomPatrolLimits: 0
+  minPatrolX: -12
+  maxPatrolX: 12
   damageAmount: 1
   canBeStomped: 0
   stompBounceForce: 9
@@ -91400,6 +91532,9 @@ MonoBehaviour:
   moveSpeed: 2
   patrolDistance: 3
   initialDirection: 1
+  useCustomPatrolLimits: 1
+  minPatrolX: -12
+  maxPatrolX: 12
   damageAmount: 1
   canBeStomped: 1
   stompBounceForce: 9
@@ -92288,6 +92423,9 @@ MonoBehaviour:
   moveSpeed: 2.2
   patrolDistance: 2.5
   initialDirection: 1
+  useCustomPatrolLimits: 0
+  minPatrolX: -12
+  maxPatrolX: 12
   damageAmount: 1
   canBeStomped: 1
   stompBounceForce: 9
@@ -93351,6 +93489,9 @@ MonoBehaviour:
   moveSpeed: 2.2
   patrolDistance: 2
   initialDirection: -1
+  useCustomPatrolLimits: 0
+  minPatrolX: -12
+  maxPatrolX: 12
   damageAmount: 1
   canBeStomped: 1
   stompBounceForce: 9

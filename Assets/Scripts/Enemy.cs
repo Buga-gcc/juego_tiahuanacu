@@ -20,6 +20,12 @@ namespace CoinAdventure3D
 
         [Tooltip("Dirección inicial: 1 hacia la derecha, -1 hacia la izquierda.")]
         [SerializeField] private int initialDirection = 1;
+        [Header("Limites personalizados de patrulla")]
+        [SerializeField] private bool useCustomPatrolLimits = false;
+
+        [SerializeField] private float minPatrolX = -12f;
+
+        [SerializeField] private float maxPatrolX = 12f;
 
         [Header("Combate")]
         [Tooltip("Vidas que resta al tocar al jugador.")]
@@ -61,37 +67,60 @@ namespace CoinAdventure3D
         /// <summary>
         /// Recorre el escenario de izquierda a derecha, girando en los bordes y en las paredes.
         /// </summary>
+
         private void Patrol()
         {
-            if (direction > 0 && transform.position.x >= startPosition.x + patrolDistance)
+            float minX = useCustomPatrolLimits
+                ? minPatrolX
+                : startPosition.x - patrolDistance;
+
+            float maxX = useCustomPatrolLimits
+                ? maxPatrolX
+                : startPosition.x + patrolDistance;
+
+            if (direction > 0 && transform.position.x >= maxX)
             {
                 direction = -1;
             }
-            else if (direction < 0 && transform.position.x <= startPosition.x - patrolDistance)
+            else if (direction < 0 && transform.position.x <= minX)
             {
                 direction = 1;
             }
 
-            // Comprobar que hay suelo delante para no caerse de la plataforma
-            Vector3 groundProbe = transform.position + Vector3.right * (direction * 0.7f) + Vector3.up * 0.4f;
-            bool hasGroundAhead = Physics.Raycast(groundProbe, Vector3.down, 1.0f, ~0, QueryTriggerInteraction.Ignore);
+            // Comprobar que hay suelo delante.
+            Vector3 groundProbe = transform.position
+                + Vector3.right * (direction * 0.7f)
+                + Vector3.up * 0.4f;
+
+            bool hasGroundAhead = Physics.Raycast(
+                groundProbe, Vector3.down, 1.0f,
+                ~0, QueryTriggerInteraction.Ignore);
+
             if (!hasGroundAhead)
             {
                 direction *= -1;
                 return;
             }
 
-            // Comprobar paredes delante
-            Vector3 wallProbe = transform.position + Vector3.up * 0.4f;
-            if (Physics.Raycast(wallProbe, Vector3.right * direction, 0.6f, ~0, QueryTriggerInteraction.Ignore))
+            // Comprobar paredes delante.
+            Vector3 wallProbe = transform.position
+                + Vector3.up * 0.4f;
+
+            if (Physics.Raycast(
+                wallProbe, Vector3.right * direction,
+                0.6f, ~0, QueryTriggerInteraction.Ignore))
             {
                 direction *= -1;
                 return;
             }
 
-            transform.position += Vector3.right * (direction * moveSpeed * Time.deltaTime);
-            transform.rotation = Quaternion.Euler(0f, direction > 0 ? 0f : 180f, 0f);
+            transform.position += Vector3.right
+                * (direction * moveSpeed * Time.deltaTime);
+
+            transform.rotation = Quaternion.Euler(
+                0f, direction > 0 ? 0f : 180f, 0f);
         }
+
 
         /// <summary>
         /// Configura el enemigo desde el generador de escena.
