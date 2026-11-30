@@ -68,6 +68,11 @@ namespace CoinAdventure3D
         [Tooltip("Permite reiniciar con R/Enter (teclado) o Start/A (mando) tras el Game Over o al completar el nivel.")]
         [SerializeField] private bool allowKeyboardRestart = true;
 
+        [Header("Condiciones de apertura del nivel")]
+        [Tooltip("Puerta de piedra que bloquea el acceso a la meta.")]
+        [SerializeField] private PuzzleGate finalGate;
+
+        private PuzzleManager[] levelPuzzles;
         private bool isGameOver;
         private bool isLevelComplete;
         private bool hasWon;
@@ -78,6 +83,28 @@ namespace CoinAdventure3D
         public bool IsGameOver => isGameOver;
         public bool IsLevelComplete => isLevelComplete;
         public bool HasWon => hasWon;
+        public bool AllCoinsCollected =>
+    totalCoins > 0 && currentCoins >= totalCoins;
+
+        public bool AllPuzzlesSolved
+        {
+            get
+            {
+                if (levelPuzzles == null || levelPuzzles.Length == 0)
+                    return false;
+
+                foreach (PuzzleManager puzzle in levelPuzzles)
+                {
+                    if (puzzle == null || !puzzle.IsSolved)
+                        return false;
+                }
+
+                return true;
+            }
+        }
+
+        public bool CanCompleteLevel =>
+            AllCoinsCollected || AllPuzzlesSolved;
 
         private void Awake()
         {
@@ -96,11 +123,14 @@ namespace CoinAdventure3D
             Time.timeScale = 1.0f; // Asegurar tiempo normal al iniciar
 
             // Contabilizar automáticamente el total de chakanas si no se definió en el Inspector
-            if (totalCoins <= 0)
-            {
-                Coin[] coinsInScene = FindObjectsByType<Coin>(FindObjectsInactive.Exclude);
-                totalCoins = coinsInScene != null ? coinsInScene.Length : 0;
-            }
+            // Calcular automáticamente el total de chakanas del nivel
+            CalculateTotalCoins();
+            // Detectar todos los acertijos activos del nivel
+            levelPuzzles = FindObjectsByType<PuzzleManager>(
+                FindObjectsInactive.Exclude);
+
+            Debug.Log(
+                $"[GameManager] Acertijos del nivel: {levelPuzzles.Length}");
 
             if (victoryMessage != null)
             {
@@ -123,6 +153,57 @@ namespace CoinAdventure3D
             UpdateLivesUI();
         }
 
+        private void CalculateTotalCoins()
+        {
+            int sceneCoins = 0;
+            int enemyCoins = 0;
+
+            // Contabilizar las chakanas existentes en el escenario
+            Coin[] coinsInScene = FindObjectsByType<Coin>(
+                FindObjectsInactive.Exclude);
+
+            foreach (Coin coin in coinsInScene)
+            {
+                sceneCoins += Mathf.Max(0, coin.CoinValue);
+            }
+
+            // Contabilizar las futuras recompensas de los enemigos
+            Enemy[] enemiesInScene = FindObjectsByType<Enemy>(
+                FindObjectsInactive.Exclude);
+
+            foreach (Enemy enemy in enemiesInScene)
+            {
+                enemyCoins += enemy.RewardCoinValue;
+            }
+
+            // Total de chakanas disponibles en el nivel
+            totalCoins = sceneCoins + enemyCoins;
+
+            Debug.Log(
+                $"[GameManager] Chakanas del escenario: {sceneCoins} | " +
+                $"Recompensas de enemigos: {enemyCoins} | " +
+                $"Total del nivel: {totalCoins}");
+        }
+        public void CheckGateConditions()
+        {
+            if (isGameOver || isLevelComplete) return;
+
+            if (!CanCompleteLevel) return;
+
+            if (finalGate == null)
+            {
+                Debug.LogWarning(
+                    "[GameManager] No se ha asignado la puerta final.");
+                return;
+            }
+
+            if (finalGate.IsOpen) return;
+
+            finalGate.Open();
+
+            Debug.Log(
+                "[GameManager] ¡Condición cumplida! Puerta abierta.");
+        }
         private void Update()
         {
             if ((isGameOver || isLevelComplete) && allowKeyboardRestart && RestartRequested())
@@ -143,10 +224,12 @@ namespace CoinAdventure3D
 
             UpdateUI();
 
-            if (totalCoins > 0 && currentCoins >= totalCoins)
+            if (AllCoinsCollected)
             {
                 OnAllCoinsCollected();
             }
+
+            CheckGateConditions();
         }
 
         /// <summary>

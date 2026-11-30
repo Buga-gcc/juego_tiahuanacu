@@ -50,6 +50,20 @@ namespace CoinAdventure3D
 
         public bool IsDead => isDead;
         public bool CanBeStomped => canBeStomped;
+        public int RewardCoinValue
+        {
+            get
+            {
+                if (!canBeStomped || chakanaRewardPrefab == null)
+                    return 0;
+
+                Coin rewardCoin = chakanaRewardPrefab.GetComponent<Coin>();
+
+                return rewardCoin != null
+                    ? Mathf.Max(0, rewardCoin.CoinValue)
+                    : 0;
+            }
+        }
 
         private void Awake()
         {

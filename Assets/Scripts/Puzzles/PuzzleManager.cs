@@ -418,9 +418,9 @@ namespace CoinAdventure3D
                 }
             }
 
-            if (gate != null)
+            if (GameManager.Instance != null)
             {
-                gate.Open();
+                GameManager.Instance.CheckGateConditions();
             }
 
             StartCoroutine(FlashAtMechanism());
@@ -496,7 +496,11 @@ namespace CoinAdventure3D
 
             if (solvedBannerSubtitle != null)
             {
-                solvedBannerSubtitle.text = "La puerta de piedra se ha abierto.";
+                solvedBannerSubtitle.text =
+                    GameManager.Instance != null &&
+                    GameManager.Instance.CanCompleteLevel
+                        ? "¡El camino hacia la Puerta del Sol está abierto!"
+                        : "Continúa resolviendo los acertijos restantes.";
             }
 
             solvedBanner.SetActive(true);

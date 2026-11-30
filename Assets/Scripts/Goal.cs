@@ -33,12 +33,26 @@ namespace CoinAdventure3D
         public void Trigger()
         {
             if (isTriggered) return;
+
+            GameManager manager = GameManager.Instance;
+
+            if (manager == null) return;
+
+            if (manager.IsGameOver || manager.IsLevelComplete)
+                return;
+
+            // Verificar las condiciones para completar el nivel
+            if (!manager.CanCompleteLevel)
+            {
+                Debug.Log(
+                    "[Goal] Debes resolver todos los acertijos " +
+                    "o recoger todas las chakanas.");
+                return;
+            }
+
             isTriggered = true;
 
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.LevelCompleted();
-            }
+            manager.LevelCompleted();
         }
     }
 }
