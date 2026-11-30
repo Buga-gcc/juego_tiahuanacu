@@ -73,6 +73,13 @@ namespace CoinAdventure3D
         [SerializeField] private PuzzleGate finalGate;
 
         private PuzzleManager[] levelPuzzles;
+
+        [Header("Transicion entre niveles")]
+        [SerializeField] private GameObject transitionPanel;
+        [SerializeField] private TMP_Text transitionText;
+        [SerializeField] private float completedDuration = 2f;
+        [SerializeField] private float nextLevelDuration = 3f;
+        private bool isTransitioningLevel = false;
         private bool isGameOver;
         private bool isLevelComplete;
         private bool hasWon;
@@ -281,6 +288,12 @@ namespace CoinAdventure3D
         {
             if (isLevelComplete || isGameOver) return;
             isLevelComplete = true;
+            if (SceneManager.GetActiveScene().name == "MainScene")
+            {
+                Time.timeScale = 0f;
+                StartCoroutine(TransitionToNextLevel());
+                return;
+            }
 
             Debug.Log($"[GameManager] ¡Nivel completado! Chakanas: {currentCoins}/{totalCoins}");
 
@@ -308,8 +321,33 @@ namespace CoinAdventure3D
         /// <summary>
         /// Reinicia la partida recargando la escena actual y restaurando el tiempo normal.
         /// </summary>
+        private System.Collections.IEnumerator TransitionToNextLevel()
+        {
+            isTransitioningLevel = true;
+
+            if (levelCompletePanel != null)
+                levelCompletePanel.SetActive(false);
+
+            if (transitionPanel != null)
+                transitionPanel.SetActive(true);
+
+            if (transitionText != null)
+                transitionText.text = "¡NIVEL COMPLETADO!";
+
+            yield return new WaitForSecondsRealtime(completedDuration);
+
+            if (transitionText != null)
+                transitionText.text = "LEVEL 2";
+
+            yield return new WaitForSecondsRealtime(nextLevelDuration);
+
+            Time.timeScale = 1f;
+
+            SceneManager.LoadScene("Level2");
+        }
         public void RestartGame()
         {
+            if (isTransitioningLevel) return;
             Debug.Log("[GameManager] Reiniciando la partida...");
             Time.timeScale = 1.0f;
 
