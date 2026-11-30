@@ -86,6 +86,25 @@ namespace CoinAdventure3D
         [SerializeField] private float celebrationIntensity = 3.5f;
         [SerializeField] private float solvedBannerDuration = 3.6f;
 
+        [Header("Segundo acertijo opcional")]
+
+        [SerializeField] private bool enableSecondPuzzle = false;
+
+        [SerializeField]
+        private string secondPuzzleTitle =
+            "EL SECRETO DE TIWANAKU";
+
+        [TextArea(3, 6)]
+        [SerializeField]
+        private string secondClue =
+            "De los cuatro sellos, descarta aquel que representa la cruz andina. El agua no debe ocupar ningún extremo y la montaña debe aparecer antes que el Sol.";
+
+        [SerializeField] private int[] secondSolution = { 2, 3, 1 };
+
+        [SerializeField] private float transitionDelay = 1f;
+
+        private bool isSecondPuzzle;
+        private bool isTransitioning;
         private bool isPanelOpen;
         private bool isSolved;
         private bool isPlayerNear;
@@ -168,7 +187,7 @@ namespace CoinAdventure3D
                 return;
             }
 
-            if (isSolved)
+            if (isSolved || isTransitioning)
             {
                 return;
             }
@@ -310,7 +329,7 @@ namespace CoinAdventure3D
         /// <summary>Gira una piedra y comprueba si la combinación ya es correcta.</summary>
         public void RotateBlock(int index)
         {
-            if (isSolved || blocks == null || index < 0 || index >= blocks.Length || blocks[index] == null)
+            if (isTransitioning || isSolved || blocks == null || index < 0 || index >= blocks.Length || blocks[index] == null)
             {
                 return;
             }
@@ -387,10 +406,59 @@ namespace CoinAdventure3D
             }
         }
 
+        private IEnumerator TransitionToSecondPuzzle()
+        {
+            isTransitioning = true;
+
+            if (statusText != null)
+            {
+                statusText.text = "¡CORRECTO!";
+            }
+
+            yield return new WaitForSecondsRealtime(transitionDelay);
+
+            isSecondPuzzle = true;
+
+            puzzleTitle = secondPuzzleTitle;
+            clue = secondClue;
+            solution = secondSolution;
+
+            if (titleText != null)
+            {
+                titleText.text = puzzleTitle;
+            }
+
+            if (clueText != null)
+            {
+                clueText.text = clue;
+            }
+
+            // Reiniciar las tres piedras a Chakana.
+            if (blocks != null)
+            {
+                foreach (PuzzleBlock block in blocks)
+                {
+                    if (block != null)
+                    {
+                        block.SetStateImmediate(0);
+                    }
+                }
+            }
+
+            RefreshSlotLabels();
+
+            isTransitioning = false;
+        }
         private void Solve()
         {
-            if (isSolved)
+            if (isSolved || isTransitioning)
             {
+                return;
+            }
+
+            if (enableSecondPuzzle && !isSecondPuzzle)
+            {
+                StartCoroutine(TransitionToSecondPuzzle());
                 return;
             }
 
