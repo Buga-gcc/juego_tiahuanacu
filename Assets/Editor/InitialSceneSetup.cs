@@ -625,6 +625,9 @@ namespace CoinAdventure3D.Editor
             CreateLocalDecor(playerGo.transform, "ChakanaEmblem", PrimitiveType.Cube,
                 new Vector3(0f, 0.2f, 0.48f), new Vector3(0.18f, 0.18f, 0.05f), mats.Gold);
 
+            // Avatar 3D (si existe en Assets/Art/Avatar): reemplaza visualmente la cápsula
+            TiwanakuAvatarSetup.AttachTo(playerGo);
+
             return health;
         }
 
