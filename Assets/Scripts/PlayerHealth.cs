@@ -100,6 +100,11 @@ namespace CoinAdventure3D
             currentLives = Mathf.Max(0, currentLives - amount);
             Debug.Log($"[PlayerHealth] Daño recibido (-{amount}). Vidas restantes: {currentLives}/{maxLives}");
 
+            if (currentLives > 0)
+            {
+                GameAudioManager.Play(GameAudioManager.Cue.Damage);
+            }
+
             // Actualizar interfaz a través del GameManager
             if (GameManager.Instance != null)
             {

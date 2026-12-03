@@ -169,10 +169,10 @@ namespace CoinAdventure3D
             audioSource.rolloffMode = AudioRolloffMode.Linear;
             audioSource.minDistance = 2f;
             audioSource.maxDistance = 32f;
-            audioSource.volume = 0.6f;
+            audioSource.volume = 0.82f;
 
             const int sampleRate = 44100;
-            int length = Mathf.RoundToInt(sampleRate * (openDuration * 0.8f));
+            int length = Mathf.RoundToInt(sampleRate * openDuration);
             if (length <= 0)
             {
                 return;
@@ -185,14 +185,33 @@ namespace CoinAdventure3D
 
             for (int i = 0; i < length; i++)
             {
+                float time = i / (float)sampleRate;
+                float normalized = i / (float)Mathf.Max(1, length - 1);
                 float noise = (float)(random.NextDouble() * 2.0 - 1.0);
-                filtered = Mathf.Lerp(filtered, noise, 0.02f); // paso bajo: solo graves
-                float envelope = Mathf.Sin(Mathf.PI * i / length);
-                samples[i] = filtered * envelope * 1.4f;
+                filtered = Mathf.Lerp(filtered, noise, 0.055f);
+
+                float movementEnvelope = Mathf.Pow(Mathf.Sin(Mathf.PI * normalized), 0.42f);
+                float scrapePulse = 0.65f + 0.35f * Mathf.Sin(2f * Mathf.PI * 7.5f * time);
+                float stoneScrape = filtered * scrapePulse * 1.8f;
+                float lowRumble =
+                    Mathf.Sin(2f * Mathf.PI * 43f * time) * 0.18f +
+                    Mathf.Sin(2f * Mathf.PI * 67f * time) * 0.09f;
+
+                float openingImpact = Mathf.Exp(-normalized * 32f) *
+                    Mathf.Sin(2f * Mathf.PI * 82f * time) * 0.28f;
+                float closingTime = Mathf.Max(0f, time - (openDuration - 0.22f));
+                float closingImpact = normalized > 0.9f
+                    ? Mathf.Exp(-closingTime * 18f) * Mathf.Sin(2f * Mathf.PI * 58f * closingTime) * 0.32f
+                    : 0f;
+
+                float edgeFade = Mathf.Min(1f, Mathf.Min(time, openDuration - time) / 0.005f);
+                samples[i] = ((stoneScrape + lowRumble) * movementEnvelope +
+                    openingImpact + closingImpact) * edgeFade;
             }
 
             clip.SetData(samples, 0);
             audioSource.PlayOneShot(clip);
+            Destroy(clip, openDuration + 0.25f);
         }
     }
 }

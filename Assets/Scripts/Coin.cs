@@ -97,6 +97,8 @@ namespace CoinAdventure3D
                 coinCollider.enabled = false;
             }
 
+            GameAudioManager.Play(GameAudioManager.Cue.Pickup);
+
             // Notificar al GameManager
             if (GameManager.Instance != null)
             {

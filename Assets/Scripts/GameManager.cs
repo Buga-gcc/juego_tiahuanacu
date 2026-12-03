@@ -82,6 +82,7 @@ namespace CoinAdventure3D
         [SerializeField] private float completedDuration = 2f;
         [SerializeField] private float nextLevelDuration = 3f;
         private bool isTransitioningLevel = false;
+        private CeremonialPresentationController presentation;
         private bool isGameOver;
         private bool isLevelComplete;
         private bool hasWon;
@@ -125,6 +126,11 @@ namespace CoinAdventure3D
             }
 
             Instance = this;
+            presentation = gameObject.GetComponent<CeremonialPresentationController>();
+            if (presentation == null)
+            {
+                presentation = gameObject.AddComponent<CeremonialPresentationController>();
+            }
         }
 
         private void Start()
@@ -154,6 +160,11 @@ namespace CoinAdventure3D
             if (levelCompletePanel != null)
             {
                 levelCompletePanel.SetActive(false);
+            }
+
+            if (creditsPanel != null)
+            {
+                creditsPanel.SetActive(false);
             }
 
             RegisterRestartButtons();
@@ -209,6 +220,7 @@ namespace CoinAdventure3D
             if (finalGate.IsOpen) return;
 
             finalGate.Open();
+            GameAudioManager.Play(GameAudioManager.Cue.GateOpen);
 
             Debug.Log(
                 "[GameManager] ¡Condición cumplida! Puerta abierta.");
@@ -258,6 +270,8 @@ namespace CoinAdventure3D
             if (isGameOver) return;
             isGameOver = true;
 
+            GameAudioManager.Play(GameAudioManager.Cue.GameOver);
+
             Debug.Log("[GameManager] ¡Game Over activado!");
 
             if (victoryMessage != null)
@@ -292,6 +306,7 @@ namespace CoinAdventure3D
             if (isLevelComplete || isGameOver) return;
 
             isLevelComplete = true;
+            GameAudioManager.Play(GameAudioManager.Cue.Milestone);
 
             // TRANSICIÓN DE MAINSCENE A LEVEL2
             if (SceneManager.GetActiveScene().name == "MainScene")
@@ -316,14 +331,8 @@ namespace CoinAdventure3D
                     levelCompletePanel.SetActive(false);
                 }
 
-                if (creditsPanel != null)
-                {
-                    creditsPanel.SetActive(true);
-                }
-                else
-                {
-                    Debug.LogError("[GameManager] CreditsPanel no está asignado.");
-                }
+                if (creditsPanel != null) creditsPanel.SetActive(false);
+                presentation.ShowCredits(currentCoins, totalCoins);
 
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
@@ -368,17 +377,10 @@ namespace CoinAdventure3D
                 levelCompletePanel.SetActive(false);
 
             if (transitionPanel != null)
-                transitionPanel.SetActive(true);
+                transitionPanel.SetActive(false);
 
-            if (transitionText != null)
-                transitionText.text = "¡NIVEL COMPLETADO!";
-
-            yield return new WaitForSecondsRealtime(completedDuration);
-
-            if (transitionText != null)
-                transitionText.text = "LEVEL 2";
-
-            yield return new WaitForSecondsRealtime(nextLevelDuration);
+            yield return presentation.PlayLevelTransition(
+                currentCoins, totalCoins, completedDuration, nextLevelDuration);
 
             Time.timeScale = 1f;
 
@@ -494,6 +496,8 @@ namespace CoinAdventure3D
         {
             if (hasWon) return;
             hasWon = true;
+
+            GameAudioManager.Play(GameAudioManager.Cue.Milestone);
 
             Debug.Log("[GameManager] ¡Felicidades! Has recuperado todas las chakanas del nivel.");
 

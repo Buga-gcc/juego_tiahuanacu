@@ -503,7 +503,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.85}
   m_EffectDistance: {x: 2, y: -2}
@@ -518,7 +518,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.84, b: 0.35, a: 1}
@@ -87730,6 +87730,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1842457767}
   - component: {fileID: 1842457768}
+  - component: {fileID: 1842457769}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -87784,6 +87785,18 @@ MonoBehaviour:
   transitionText: {fileID: 0}
   completedDuration: 2
   nextLevelDuration: 3
+--- !u!114 &1842457769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1842457766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b8ab16c8951c7c4ca5a8dab6ed4cb59, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CoinAdventure3D.GameShellController
 --- !u!1 &1843128072
 GameObject:
   m_ObjectHideFlags: 0

@@ -108,6 +108,7 @@ namespace CoinAdventure3D
         private bool isPanelOpen;
         private bool isSolved;
         private bool isPlayerNear;
+        private int[] blockAudioVersions;
         private CanvasGroup solvedCanvasGroup;
 
         /// <summary>Indica si el acertijo ya se ha resuelto.</summary>
@@ -334,13 +335,41 @@ namespace CoinAdventure3D
                 return;
             }
 
-            blocks[index].Rotate();
+            PuzzleBlock block = blocks[index];
+            block.Rotate();
+            GameAudioManager.PlayAt(GameAudioManager.Cue.PuzzleRotate, block.transform.position, 0.9f);
+
+            if (blockAudioVersions == null || blockAudioVersions.Length != blocks.Length)
+            {
+                blockAudioVersions = new int[blocks.Length];
+            }
+
+            int audioVersion = ++blockAudioVersions[index];
+            if (solution != null && index < solution.Length && block.State == solution[index])
+            {
+                StartCoroutine(PlayCorrectSoundAfterTurn(index, block, audioVersion));
+            }
+
             RefreshSlotLabels();
 
             if (IsCombinationCorrect())
             {
                 Solve();
             }
+        }
+
+        private IEnumerator PlayCorrectSoundAfterTurn(int index, PuzzleBlock block, int audioVersion)
+        {
+            yield return new WaitForSeconds(Mathf.Max(0.05f, block.TurnDuration));
+
+            if (block == null || blockAudioVersions == null || index >= blockAudioVersions.Length ||
+                blockAudioVersions[index] != audioVersion || solution == null || index >= solution.Length ||
+                block.State != solution[index])
+            {
+                yield break;
+            }
+
+            GameAudioManager.PlayAt(GameAudioManager.Cue.PuzzleCorrect, block.transform.position, 1f);
         }
 
         private bool IsCombinationCorrect()

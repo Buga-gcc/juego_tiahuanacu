@@ -66,6 +66,8 @@ namespace CoinAdventure3D
                 indicatorMaterial.color = activeColor;
             }
 
+            GameAudioManager.Play(GameAudioManager.Cue.Checkpoint);
+
             Debug.Log("[Checkpoint] Punto de control activado.");
         }
     }

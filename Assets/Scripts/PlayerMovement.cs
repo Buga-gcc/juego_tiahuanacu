@@ -186,6 +186,7 @@ namespace CoinAdventure3D
             if (jumpPressed && isGrounded)
             {
                 verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2.0f * gravity);
+                GameAudioManager.Play(GameAudioManager.Cue.Jump, 0.85f);
             }
 
             // Aplicar aceleración por gravedad en cada fotograma

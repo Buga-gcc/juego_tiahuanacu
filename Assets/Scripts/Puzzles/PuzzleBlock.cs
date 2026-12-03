@@ -34,6 +34,8 @@ namespace CoinAdventure3D
         /// <summary>Orientación actual de la piedra (0 .. StateCount - 1).</summary>
         public int State => state;
 
+        public float TurnDuration => turnDuration;
+
         /// <summary>Número de orientaciones posibles.</summary>
         public int StateCount => Mathf.Max(1, stateCount);
 

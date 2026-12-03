@@ -199,6 +199,8 @@ namespace CoinAdventure3D
             if (isDead) return;
             isDead = true;
 
+            GameAudioManager.Play(GameAudioManager.Cue.EnemyDefeated);
+
             if (trigger != null)
             {
                 trigger.enabled = false;
