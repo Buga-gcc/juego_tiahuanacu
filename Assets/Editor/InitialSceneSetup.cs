@@ -2052,32 +2052,48 @@ namespace CoinAdventure3D.Editor
             promptRect.anchorMin = new Vector2(0.5f, 0f);
             promptRect.anchorMax = new Vector2(0.5f, 0f);
             promptRect.pivot = new Vector2(0.5f, 0f);
-            promptRect.anchoredPosition = new Vector2(0f, 84f);
-            promptRect.sizeDelta = new Vector2(620f, 54f);
+            promptRect.anchoredPosition = new Vector2(0f, 72f);
+            promptRect.sizeDelta = new Vector2(820f, 78f);
 
             Text promptText = CreateText(promptGo.transform, "PromptText",
-                "Pulsa  E  para examinar el mecanismo", 22, new Color(1f, 0.84f, 0.35f), TextAnchor.MiddleCenter);
+                "E  ·  EXAMINAR EL MECANISMO DE PIEDRA", 27, new Color(1f, 0.84f, 0.35f), TextAnchor.MiddleCenter);
             promptText.fontStyle = FontStyle.Bold;
 
             promptGo.SetActive(false);
 
             // --- Panel de los tres sellos ---
             GameObject panelGo = CreatePanel(canvasGo.transform, "PuzzlePanel",
-                new Color(0.05f, 0.06f, 0.09f, 0.95f));
+                new Color(0.01f, 0.015f, 0.025f, 0.84f));
             RectTransform panelRect = panelGo.GetComponent<RectTransform>();
-            panelRect.anchorMin = new Vector2(0.5f, 0.5f);
-            panelRect.anchorMax = new Vector2(0.5f, 0.5f);
+            panelRect.anchorMin = Vector2.zero;
+            panelRect.anchorMax = Vector2.one;
             panelRect.pivot = new Vector2(0.5f, 0.5f);
-            panelRect.anchoredPosition = Vector2.zero;
-            panelRect.sizeDelta = new Vector2(900f, 470f);
+            panelRect.offsetMin = Vector2.zero;
+            panelRect.offsetMax = Vector2.zero;
+
+            GameObject windowGo = CreatePanel(panelGo.transform, "StoneWindow",
+                new Color(0.075f, 0.065f, 0.055f, 0.985f));
+            RectTransform windowRect = windowGo.GetComponent<RectTransform>();
+            windowRect.anchorMin = new Vector2(0.5f, 0.5f);
+            windowRect.anchorMax = new Vector2(0.5f, 0.5f);
+            windowRect.pivot = new Vector2(0.5f, 0.5f);
+            windowRect.anchoredPosition = Vector2.zero;
+            windowRect.sizeDelta = new Vector2(1500f, 820f);
+            Outline windowOutline = windowGo.AddComponent<Outline>();
+            windowOutline.effectColor = new Color(0.72f, 0.52f, 0.18f, 0.9f);
+            windowOutline.effectDistance = new Vector2(4f, -4f);
 
             Text titleText = CreateAnchoredText(panelGo.transform, "Title",
-                "MECANISMO DE LAS TRES PIEDRAS", 28, new Color(1f, 0.84f, 0.35f),
-                new Vector2(0f, 193f), new Vector2(850f, 40f));
+                "MECANISMO DE LOS TRES CILINDROS", 44, new Color(1f, 0.84f, 0.35f),
+                new Vector2(0f, 338f), new Vector2(1380f, 64f));
 
             Text clueText = CreateAnchoredText(panelGo.transform, "Clue",
-                "«Primero el Sol, luego la Montaña, al final el Agua.»", 18,
-                new Color(0.88f, 0.84f, 0.72f), new Vector2(0f, 118f), new Vector2(820f, 58f));
+                "«Primero el Sol, luego la Montaña, al final el Agua.»", 27,
+                new Color(0.92f, 0.88f, 0.76f), new Vector2(0f, 248f), new Vector2(1340f, 82f));
+
+            CreateAnchoredText(panelGo.transform, "Instructions",
+                "OBJETIVO  ·  Gira cada cilindro hasta formar la secuencia indicada en la pista.", 22,
+                new Color(0.60f, 0.90f, 0.85f), new Vector2(0f, 168f), new Vector2(1340f, 46f));
 
             var glyphTexts = new Text[3];
             var nameTexts = new Text[3];
@@ -2091,26 +2107,32 @@ namespace CoinAdventure3D.Editor
                 slotRect.anchorMin = new Vector2(0.5f, 0.5f);
                 slotRect.anchorMax = new Vector2(0.5f, 0.5f);
                 slotRect.pivot = new Vector2(0.5f, 0.5f);
-                slotRect.anchoredPosition = new Vector2((i - 1) * 270f, -12f);
-                slotRect.sizeDelta = new Vector2(240f, 190f);
+                slotRect.anchoredPosition = new Vector2((i - 1) * 430f, -45f);
+                slotRect.sizeDelta = new Vector2(370f, 330f);
+                Outline slotOutline = slotGo.AddComponent<Outline>();
+                slotOutline.effectColor = new Color(0.30f, 0.66f, 0.62f, 0.75f);
+                slotOutline.effectDistance = new Vector2(2f, -2f);
 
-                glyphTexts[i] = CreateAnchoredText(slotGo.transform, "Glyph", "◆", 52,
-                    new Color(0.35f, 0.85f, 0.78f), new Vector2(0f, 34f), new Vector2(200f, 66f));
+                CreateAnchoredText(slotGo.transform, "SlotLabel", $"CILINDRO {i + 1}", 20,
+                    new Color(1f, 0.84f, 0.35f), new Vector2(0f, 132f), new Vector2(330f, 30f));
 
-                nameTexts[i] = CreateAnchoredText(slotGo.transform, "Name", "Chakana", 20,
-                    new Color(0.86f, 0.82f, 0.70f), new Vector2(0f, -8f), new Vector2(210f, 26f));
+                glyphTexts[i] = CreateAnchoredText(slotGo.transform, "Glyph", "◆", 86,
+                    new Color(0.35f, 0.85f, 0.78f), new Vector2(0f, 58f), new Vector2(320f, 100f));
 
-                buttons[i] = CreatePuzzleButton(slotGo.transform, "RotateButton", $"Girar · {i + 1}",
-                    new Vector2(0f, -60f), new Vector2(160f, 34f));
+                nameTexts[i] = CreateAnchoredText(slotGo.transform, "Name", "Chakana", 28,
+                    new Color(0.92f, 0.88f, 0.76f), new Vector2(0f, -25f), new Vector2(330f, 38f));
+
+                buttons[i] = CreatePuzzleButton(slotGo.transform, "RotateButton", $"GIRAR  ·  TECLA {i + 1}",
+                    new Vector2(0f, -112f), new Vector2(280f, 62f));
             }
 
             Text statusText = CreateAnchoredText(panelGo.transform, "Status",
-                "Sellos alineados: 0 / 3", 20, new Color(1f, 0.84f, 0.35f),
-                new Vector2(0f, -157f), new Vector2(820f, 26f));
+                "PROGRESO  ·  0 DE 3 CILINDROS CORRECTOS", 27, new Color(1f, 0.84f, 0.35f),
+                new Vector2(0f, -272f), new Vector2(1340f, 38f));
 
             CreateAnchoredText(panelGo.transform, "Hint",
-                "1 · 2 · 3 para girar cada piedra   |   E o Esc para cerrar", 15,
-                new Color(0.82f, 0.82f, 0.88f, 0.85f), new Vector2(0f, -203f), new Vector2(860f, 22f));
+                "USA 1, 2 Y 3 PARA GIRAR  ·  TAMBIÉN PUEDES HACER CLIC  ·  ESC O E PARA CERRAR", 20,
+                new Color(0.84f, 0.84f, 0.90f, 0.92f), new Vector2(0f, -342f), new Vector2(1380f, 30f));
 
             panelGo.SetActive(false);
 
@@ -2122,15 +2144,15 @@ namespace CoinAdventure3D.Editor
             bannerRect.anchorMax = new Vector2(0.5f, 0.5f);
             bannerRect.pivot = new Vector2(0.5f, 0.5f);
             bannerRect.anchoredPosition = new Vector2(0f, 80f);
-            bannerRect.sizeDelta = new Vector2(720f, 170f);
+            bannerRect.sizeDelta = new Vector2(980f, 250f);
 
             Text bannerTitle = CreateAnchoredText(bannerGo.transform, "BannerTitle",
-                "¡ACERTIJO RESUELTO!", 40, new Color(1f, 0.86f, 0.38f),
-                new Vector2(0f, 28f), new Vector2(680f, 52f));
+                "¡ACERTIJO RESUELTO!", 52, new Color(1f, 0.86f, 0.38f),
+                new Vector2(0f, 42f), new Vector2(900f, 70f));
 
             Text bannerSubtitle = CreateAnchoredText(bannerGo.transform, "BannerSubtitle",
-                "La puerta de piedra se ha abierto.", 22, new Color(0.90f, 0.92f, 0.88f),
-                new Vector2(0f, -36f), new Vector2(680f, 32f));
+                "Los símbolos se alinearon. La puerta de piedra se ha abierto.", 28, new Color(0.90f, 0.92f, 0.88f),
+                new Vector2(0f, -50f), new Vector2(900f, 46f));
 
             bannerGo.SetActive(false);
 
@@ -2173,7 +2195,7 @@ namespace CoinAdventure3D.Editor
             colors.selectedColor = new Color(1f, 0.97f, 0.85f);
             button.colors = colors;
 
-            CreateText(buttonGo.transform, "Label", label, 18,
+            CreateText(buttonGo.transform, "Label", label, 22,
                 new Color(0.10f, 0.08f, 0.05f), TextAnchor.MiddleCenter);
 
             return button;

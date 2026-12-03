@@ -149,7 +149,7 @@ namespace CoinAdventure3D.Editor
             Assert(sunGate.transform.childCount >= 20, $"La Puerta del Sol tiene pocas piezas: {sunGate.transform.childCount}");
 
             // Acertijo de las tres piedras (Fase 5)
-            PuzzleManager puzzle = UnityEngine.Object.FindFirstObjectByType<PuzzleManager>();
+            PuzzleManager puzzle = UnityEngine.Object.FindAnyObjectByType<PuzzleManager>();
             Assert(puzzle != null, "No existe el PuzzleManager del acertijo");
             Assert(puzzle.blocks != null && puzzle.blocks.Length == 3,
                 $"El acertijo debería tener 3 piedras, tiene {(puzzle.blocks != null ? puzzle.blocks.Length : 0)}");
@@ -163,7 +163,7 @@ namespace CoinAdventure3D.Editor
             Enemy patrolEnemy = enemies[0];
             enemyStartPosition = patrolEnemy.transform.position;
 
-            Goal goal = UnityEngine.Object.FindFirstObjectByType<Goal>();
+            Goal goal = UnityEngine.Object.FindAnyObjectByType<Goal>();
             Assert(goal != null, "No existe la meta (Goal)");
         }
 
@@ -204,7 +204,7 @@ namespace CoinAdventure3D.Editor
 
             // Acertijo: girar las piedras hasta la combinación correcta y comprobar
             // que la puerta de piedra se abre.
-            PuzzleManager puzzle = UnityEngine.Object.FindFirstObjectByType<PuzzleManager>();
+            PuzzleManager puzzle = UnityEngine.Object.FindAnyObjectByType<PuzzleManager>();
             Assert(puzzle != null, "No existe el PuzzleManager del acertijo");
 
             for (int i = 0; i < puzzle.blocks.Length; i++)
@@ -225,7 +225,7 @@ namespace CoinAdventure3D.Editor
             GameObject levelCompletePanel = panelField != null ? panelField.GetValue(manager) as GameObject : null;
             Assert(levelCompletePanel != null, "levelCompletePanel no está asignado en el GameManager");
 
-            Goal goal = UnityEngine.Object.FindFirstObjectByType<Goal>();
+            Goal goal = UnityEngine.Object.FindAnyObjectByType<Goal>();
             goal.Trigger();
             Assert(manager.IsLevelComplete, "La meta no activó IsLevelComplete");
             Assert(levelCompletePanel.activeSelf, "El panel de nivel completado no se ha mostrado");

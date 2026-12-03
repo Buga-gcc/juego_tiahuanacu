@@ -26,7 +26,7 @@ namespace CoinAdventure3D
     public class PuzzleManager : MonoBehaviour
     {
         [Header("Identidad del acertijo")]
-        [SerializeField] private string puzzleTitle = "MECANISMO DE LAS TRES PIEDRAS";
+        [SerializeField] private string puzzleTitle = "MECANISMO DE LOS TRES CILINDROS";
 
         [TextArea(2, 4)]
         [SerializeField] private string clue =
@@ -430,8 +430,8 @@ namespace CoinAdventure3D
             if (statusText != null)
             {
                 statusText.text = correctSeals == blocks.Length
-                    ? "¡Los tres sellos están alineados!"
-                    : $"Sellos alineados: {correctSeals} / {blocks.Length}";
+                    ? "¡LOS TRES CILINDROS ESTÁN EN LA POSICIÓN CORRECTA!"
+                    : $"PROGRESO  ·  {correctSeals} DE {blocks.Length} CILINDROS CORRECTOS";
             }
         }
 
