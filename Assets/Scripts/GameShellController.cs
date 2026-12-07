@@ -39,6 +39,8 @@ namespace CoinAdventure3D
         private GameObject titlePanel;
         private GameObject pausePanel;
         private GameObject controlsPanel;
+        private GameObject characterPanel;
+        private Button[] characterButtons;
         private Button titleFirstButton;
         private Button pauseFirstButton;
         private Button controlsBackButton;
@@ -81,7 +83,8 @@ namespace CoinAdventure3D
             {
                 ResumeGame();
             }
-            else if (controlsPanel != null && controlsPanel.activeSelf)
+            else if ((controlsPanel != null && controlsPanel.activeSelf) ||
+                     (characterPanel != null && characterPanel.activeSelf))
             {
                 ShowTitle();
             }
@@ -96,6 +99,7 @@ namespace CoinAdventure3D
             titlePanel.SetActive(true);
             pausePanel.SetActive(false);
             controlsPanel.SetActive(false);
+            characterPanel.SetActive(false);
             ShowCursor();
             Select(titleFirstButton);
         }
@@ -109,6 +113,7 @@ namespace CoinAdventure3D
             titlePanel.SetActive(false);
             pausePanel.SetActive(false);
             controlsPanel.SetActive(false);
+            characterPanel.SetActive(false);
             EventSystem.current?.SetSelectedGameObject(null);
             HideCursor();
         }
@@ -159,6 +164,20 @@ namespace CoinAdventure3D
             controlsPanel.SetActive(true);
             ShowCursor();
             Select(controlsBackButton);
+        }
+
+        public void ShowCharacterSelect()
+        {
+            titlePanel.SetActive(false);
+            characterPanel.SetActive(true);
+            ShowCursor();
+            Select(characterButtons[CharacterSelector.Selected]);
+        }
+
+        public void ChooseCharacter(int index)
+        {
+            CharacterSelector.Choose(index);
+            BeginGame();
         }
 
         public void QuitGame()
@@ -220,10 +239,12 @@ namespace CoinAdventure3D
             titlePanel = BuildTitlePanel(canvasObject.transform);
             pausePanel = BuildPausePanel(canvasObject.transform);
             controlsPanel = BuildControlsPanel(canvasObject.transform);
+            characterPanel = BuildCharacterPanel(canvasObject.transform);
 
             titlePanel.SetActive(false);
             pausePanel.SetActive(false);
             controlsPanel.SetActive(false);
+            characterPanel.SetActive(false);
         }
 
         private GameObject BuildTitlePanel(Transform parent)
@@ -246,7 +267,7 @@ namespace CoinAdventure3D
             CreateText("Tagline", card.transform, "Recupera las chakanas y despierta\nlos secretos de la Puerta del Sol.", 28f,
                 FontStyles.Normal, MutedSand, TextAlignmentOptions.Center, new Vector2(0f, 12f), new Vector2(560f, 82f));
 
-            titleFirstButton = CreateButton("PlayButton", card.transform, "JUGAR", new Vector2(0f, -105f), BeginGame, true);
+            titleFirstButton = CreateButton("PlayButton", card.transform, "JUGAR", new Vector2(0f, -105f), ShowCharacterSelect, true);
             CreateButton("ControlsButton", card.transform, "CONTROLES", new Vector2(0f, -205f), ShowControls, false);
             CreateButton("QuitButton", card.transform, "SALIR", new Vector2(0f, -305f), QuitGame, false);
 
@@ -302,6 +323,61 @@ namespace CoinAdventure3D
 
             controlsBackButton = CreateButton("BackButton", card.transform, "VOLVER", new Vector2(0f, -278f), ShowTitle, true);
             return root;
+        }
+
+        private GameObject BuildCharacterPanel(Transform parent)
+        {
+            GameObject root = CreatePanel("CharacterMenu", parent, Stretch(), new Color(StoneDark.r, StoneDark.g, StoneDark.b, 0.82f));
+            GameObject card = CreatePanel("CharacterCard", root.transform,
+                Anchored(Vector2.one * 0.5f, Vector2.one * 0.5f, new Vector2(1000f, 960f), Vector2.zero), StonePanel);
+            AddOutline(card, Gold, new Vector2(3f, -3f));
+
+            CreateText("CharacterTitle", card.transform, "ELIGE TU PERSONAJE", 50f, FontStyles.Bold, Sand,
+                TextAlignmentOptions.Center, new Vector2(0f, 410f), new Vector2(900f, 80f));
+
+            characterButtons = new Button[CharacterSelector.Names.Length];
+            for (int i = 0; i < characterButtons.Length; i++)
+            {
+                characterButtons[i] = CreateCharacterButton(card.transform, i,
+                    new Vector2((i - (characterButtons.Length - 1) * 0.5f) * 420f, 35f));
+            }
+
+            CreateButton("CharacterBackButton", card.transform, "VOLVER", new Vector2(0f, -405f), ShowTitle, false);
+            return root;
+        }
+
+        private Button CreateCharacterButton(Transform parent, int index, Vector2 position)
+        {
+            string characterName = CharacterSelector.Names[index];
+            GameObject tile = CreatePanel(characterName + "Button", parent,
+                Anchored(Vector2.one * 0.5f, Vector2.one * 0.5f, new Vector2(380f, 650f), position), Color.white);
+            AddOutline(tile, Gold, new Vector2(3f, -3f));
+
+            Button button = tile.AddComponent<Button>();
+            button.targetGraphic = tile.GetComponent<Image>();
+            ColorBlock colors = button.colors;
+            colors.normalColor = StoneRaised;
+            colors.highlightedColor = Terracotta;
+            colors.selectedColor = Terracotta;
+            colors.pressedColor = Terracotta * 0.8f;
+            colors.fadeDuration = 0.16f;
+            button.colors = colors;
+            button.onClick.AddListener(() => GameAudioManager.Play(GameAudioManager.Cue.UiConfirm));
+            button.onClick.AddListener(() => ChooseCharacter(index));
+
+            // Retrato en Assets/Resources/Characters
+            GameObject portrait = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage));
+            portrait.transform.SetParent(tile.transform, false);
+            ApplyRect(portrait.GetComponent<RectTransform>(),
+                Anchored(Vector2.one * 0.5f, Vector2.one * 0.5f, new Vector2(370f, 538f), new Vector2(0f, 32f)));
+            RawImage image = portrait.GetComponent<RawImage>();
+            image.texture = Resources.Load<Texture2D>("Characters/" + characterName);
+            image.enabled = image.texture != null;
+            image.raycastTarget = false;
+
+            CreateText("Name", tile.transform, characterName.ToUpperInvariant(), 34f, FontStyles.Bold, Sand,
+                TextAlignmentOptions.Center, new Vector2(0f, -284f), new Vector2(340f, 50f));
+            return button;
         }
 
         private Button CreateButton(string name, Transform parent, string label, Vector2 position,

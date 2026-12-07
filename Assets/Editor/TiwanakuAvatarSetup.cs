@@ -5,18 +5,45 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// Coloca el avatar 3D (Assets/Art/Avatar/avatar.obj) como cuerpo visible del Player.
+/// Coloca los avatares 3D (Carlos y Belen) como cuerpos visibles del Player;
+/// CharacterSelector muestra solo el elegido.
 /// La cápsula del Player deja de dibujarse, pero conserva su CharacterController y scripts.
 /// </summary>
 [InitializeOnLoad]
 public static class TiwanakuAvatarSetup
 {
-    private const string Folder = "Assets/Art/Avatar";
-    private const string ModelPath = Folder + "/avatar.obj";
-    private const string AlbedoPath = Folder + "/avatar_albedo.png";
-    private const string NormalPath = Folder + "/avatar_normal.png";
-    private const string MaterialPath = Folder + "/M_Avatar.mat";
-    private const string AvatarName = "Avatar";
+    // Medidas de cada modelo (lado derecho, en metros; el izquierdo es el espejo)
+    private sealed class Character
+    {
+        public string ObjectName, Folder, MaterialName;
+        public Vector2 Shoulder, Elbow, Wrist, HandTip; // (x, y)
+        public float ArmMinX;   // a partir de este |x| un vértice pertenece al brazo
+        public float ArmLower;  // grados para bajar los brazos desde la pose A
+
+        public string ModelPath => Folder + "/avatar.obj";
+        public string AlbedoPath => Folder + "/avatar_albedo.png";
+        public string NormalPath => Folder + "/avatar_normal.png";
+        public string MaterialPath => Folder + "/" + MaterialName + ".mat";
+    }
+
+    // El orden coincide con CharacterSelector.Names
+    private static readonly Character[] Characters =
+    {
+        new Character
+        {
+            ObjectName = "Avatar", Folder = "Assets/Art/Avatar", MaterialName = "M_Avatar",
+            Shoulder = new Vector2(0.20f, 1.44f), Elbow = new Vector2(0.40f, 1.22f),
+            Wrist = new Vector2(0.55f, 1.00f), HandTip = new Vector2(0.63f, 0.85f),
+            ArmMinX = 0.24f, ArmLower = 31f,
+        },
+        new Character
+        {
+            ObjectName = "Avatar_Belen", Folder = "Assets/Art/Avatar/Belen", MaterialName = "M_Avatar_Belen",
+            Shoulder = new Vector2(0.18f, 1.42f), Elbow = new Vector2(0.32f, 1.21f),
+            Wrist = new Vector2(0.45f, 0.99f), HandTip = new Vector2(0.52f, 0.83f),
+            ArmMinX = 0.225f, ArmLower = 25f,
+        },
+    };
     private static readonly string[] Scenes = { "Assets/Scenes/MainScene.unity", "Assets/Scenes/Level2.unity" };
     private static readonly string[] OldDecor = { "PonchoBand", "PonchoTrim", "ChakanaEmblem" };
 
@@ -123,13 +150,30 @@ public static class TiwanakuAvatarSetup
         if (!string.IsNullOrEmpty(previous)) EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
     }
 
-    /// <summary>Pone el avatar como hijo del Player (reemplaza uno anterior). Usable al reconstruir escenas.</summary>
+    /// <summary>Pone los avatares como hijos del Player (reemplaza los anteriores). Usable al reconstruir escenas.</summary>
     public static bool AttachTo(GameObject player)
     {
-        GameObject model = PrepareAssets();
-        if (model == null) return false;
+        var avatars = new GameObject[Characters.Length];
+        for (int i = 0; i < Characters.Length; i++)
+        {
+            avatars[i] = Attach(player, Characters[i]);
+            if (avatars[i] == null) return false;
+        }
 
-        Transform old = player.transform.Find(AvatarName);
+        var selector = player.GetComponent<CoinAdventure3D.CharacterSelector>();
+        if (selector == null) selector = player.AddComponent<CoinAdventure3D.CharacterSelector>();
+        selector.avatars = avatars;
+        EditorUtility.SetDirty(selector);
+        for (int i = 1; i < avatars.Length; i++) avatars[i].SetActive(false);
+        return true;
+    }
+
+    private static GameObject Attach(GameObject player, Character character)
+    {
+        GameObject model = PrepareAssets(character);
+        if (model == null) return null;
+
+        Transform old = player.transform.Find(character.ObjectName);
         if (old != null) Object.DestroyImmediate(old.gameObject);
 
         // Ocultar la cápsula y la decoración provisional (siguen existiendo, solo sin dibujarse)
@@ -141,10 +185,10 @@ public static class TiwanakuAvatarSetup
             if (decorT != null) decorT.gameObject.SetActive(false);
         }
 
-        Mesh skinned = BuildSkinnedMesh(model, out Bone[] bones);
-        if (skinned == null) return false;
+        Mesh skinned = BuildSkinnedMesh(model, character, out Bone[] bones);
+        if (skinned == null) return null;
 
-        var avatar = new GameObject(AvatarName);
+        var avatar = new GameObject(character.ObjectName);
         avatar.transform.SetParent(player.transform, false);
 
         // Escalar a la altura del CharacterController y apoyar los pies en su base
@@ -182,22 +226,23 @@ public static class TiwanakuAvatarSetup
         smr.sharedMesh = skinned;
         smr.bones = t;
         smr.rootBone = t[0];
-        smr.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
+        smr.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(character.MaterialPath);
         smr.shadowCastingMode = ShadowCastingMode.On;
         smr.updateWhenOffscreen = true;
 
         var anim = avatar.AddComponent<CoinAdventure3D.AvatarProceduralAnimator>();
+        anim.armLower = character.ArmLower;
         Transform B(string n) => System.Array.Find(t, x => x.name == n);
         anim.hips = B("Hips"); anim.spine = B("Spine"); anim.chest = B("Chest"); anim.neck = B("Neck"); anim.head = B("Head");
         anim.upperLegL = B("UpperLeg_L"); anim.lowerLegL = B("LowerLeg_L"); anim.footL = B("Foot_L");
         anim.upperLegR = B("UpperLeg_R"); anim.lowerLegR = B("LowerLeg_R"); anim.footR = B("Foot_R");
         anim.upperArmL = B("UpperArm_L"); anim.lowerArmL = B("LowerArm_L");
         anim.upperArmR = B("UpperArm_R"); anim.lowerArmR = B("LowerArm_R");
-        return true;
+        return avatar;
     }
 
     // ------------------------------------------------------------------
-    // Auto-rig: esqueleto humanoide medido sobre este modelo (pose A, pies en y=0, mira hacia +Z)
+    // Auto-rig: esqueleto humanoide medido sobre cada modelo (pose A, pies en y=0, mira hacia +Z)
     // ------------------------------------------------------------------
 
     private struct Bone
@@ -208,7 +253,7 @@ public static class TiwanakuAvatarSetup
 
     private enum Region { Body, LegR, LegL, ArmR, ArmL }
 
-    private static Bone[] Skeleton()
+    private static Bone[] Skeleton(Character c)
     {
         var list = new System.Collections.Generic.List<Bone>
         {
@@ -226,16 +271,16 @@ public static class TiwanakuAvatarSetup
             list.Add(new Bone("LowerLeg" + side, ul, new Vector3(s * 0.16f, 0.50f, -0.03f), new Vector3(s * 0.17f, 0.10f, -0.03f)));
             list.Add(new Bone("Foot" + side, ul + 1, new Vector3(s * 0.17f, 0.10f, -0.03f), new Vector3(s * 0.18f, 0.03f, 0.16f)));
             int ua = list.Count;
-            list.Add(new Bone("UpperArm" + side, 2, new Vector3(s * 0.20f, 1.44f, -0.06f), new Vector3(s * 0.40f, 1.22f, -0.04f)));
-            list.Add(new Bone("LowerArm" + side, ua, new Vector3(s * 0.40f, 1.22f, -0.04f), new Vector3(s * 0.55f, 1.00f, 0f)));
-            list.Add(new Bone("Hand" + side, ua + 1, new Vector3(s * 0.55f, 1.00f, 0f), new Vector3(s * 0.63f, 0.85f, 0.03f)));
+            list.Add(new Bone("UpperArm" + side, 2, new Vector3(s * c.Shoulder.x, c.Shoulder.y, -0.06f), new Vector3(s * c.Elbow.x, c.Elbow.y, -0.04f)));
+            list.Add(new Bone("LowerArm" + side, ua, new Vector3(s * c.Elbow.x, c.Elbow.y, -0.04f), new Vector3(s * c.Wrist.x, c.Wrist.y, 0f)));
+            list.Add(new Bone("Hand" + side, ua + 1, new Vector3(s * c.Wrist.x, c.Wrist.y, 0f), new Vector3(s * c.HandTip.x, c.HandTip.y, 0.03f)));
         }
         return list.ToArray();
     }
 
-    private static Mesh BuildSkinnedMesh(GameObject model, out Bone[] bones)
+    private static Mesh BuildSkinnedMesh(GameObject model, Character character, out Bone[] bones)
     {
-        bones = Skeleton();
+        bones = Skeleton(character);
         var mf = model.GetComponentInChildren<MeshFilter>();
         if (mf == null || mf.sharedMesh == null) { Debug.LogError("[Avatar] El modelo no tiene malla"); return null; }
 
@@ -262,7 +307,7 @@ public static class TiwanakuAvatarSetup
             bool right = p.x >= 0f;
             string side = right ? "_R" : "_L";
             float ax = Mathf.Abs(p.x);
-            if (p.y > 0.78f && p.y < 1.52f && ax > 0.24f)
+            if (p.y > 0.78f && p.y < 1.52f && ax > character.ArmMinX)
             {
                 AddBones(candidates, bones, "UpperArm" + side, "LowerArm" + side, "Hand" + side, "Chest");
             }
@@ -283,10 +328,17 @@ public static class TiwanakuAvatarSetup
         }
         mesh.boneWeights = weights;
 
-        string path = Folder + "/avatar_skinned.asset";
-        AssetDatabase.DeleteAsset(path);
-        AssetDatabase.CreateAsset(mesh, path);
-        return mesh;
+        // Si la malla ya existe se actualiza en su sitio, para no romper las referencias de las escenas
+        string path = character.Folder + "/avatar_skinned.asset";
+        var existing = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+        if (existing == null)
+        {
+            AssetDatabase.CreateAsset(mesh, path);
+            return mesh;
+        }
+        EditorUtility.CopySerialized(mesh, existing);
+        Object.DestroyImmediate(mesh);
+        return existing;
     }
 
     private static void AddBones(System.Collections.Generic.List<int> list, Bone[] bones, params string[] names)
@@ -326,8 +378,10 @@ public static class TiwanakuAvatarSetup
         return Vector3.Distance(p, a + ab * t);
     }
 
-    private static GameObject PrepareAssets()
+    private static GameObject PrepareAssets(Character character)
     {
+        string ModelPath = character.ModelPath, AlbedoPath = character.AlbedoPath,
+            NormalPath = character.NormalPath, MaterialPath = character.MaterialPath;
         if (AssetImporter.GetAtPath(ModelPath) is ModelImporter mi &&
             (mi.materialImportMode != ModelImporterMaterialImportMode.None || !mi.isReadable))
         {
@@ -342,7 +396,7 @@ public static class TiwanakuAvatarSetup
         if (material == null)
         {
             Shader shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
-            material = new Material(shader) { name = "M_Avatar" };
+            material = new Material(shader) { name = character.MaterialName };
             AssetDatabase.CreateAsset(material, MaterialPath);
         }
         var albedo = AssetDatabase.LoadAssetAtPath<Texture2D>(AlbedoPath);

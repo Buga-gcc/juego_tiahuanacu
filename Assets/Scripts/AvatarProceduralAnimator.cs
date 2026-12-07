@@ -24,7 +24,7 @@ namespace CoinAdventure3D
         [Tooltip("Grados que el brazo entero (desde el hombro) va hacia adelante a máxima velocidad (hacia atrás va un 75 % de esto).")]
         [SerializeField, Range(0f, 80f)] private float armSwing = 34f;
         [Tooltip("Grados que se bajan los brazos desde la pose A del modelo para pegarlos al cuerpo.")]
-        [SerializeField, Range(0f, 45f)] private float armLower = 31f;
+        [Range(0f, 45f)] public float armLower = 31f;
         [Tooltip("Suavizado de los brazos: más bajo = movimiento más suave y con más retraso.")]
         [SerializeField, Range(2f, 30f)] private float armSmoothing = 9f;
 
