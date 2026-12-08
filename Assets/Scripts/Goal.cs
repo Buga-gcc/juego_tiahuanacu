@@ -2,6 +2,11 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: detecta que el jugador llegó a la meta y solicita completar el nivel.
+     * Qué modificar: la condición consultada al GameManager decide si la puerta/meta acepta
+     * al jugador. El trigger no mueve escenas directamente: delega el estado al GameManager.
+     */
     /// <summary>
     /// Meta del nivel. Al entrar en su zona se completa la partida.
     /// </summary>

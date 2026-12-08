@@ -5,6 +5,13 @@ using UnityEngine.InputSystem;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: lee teclado/mando, calcula movimiento relativo a la cámara,
+     * aplica gravedad y salto, y entrega el desplazamiento final al CharacterController.
+     * Qué modificar: moveSpeed aumenta/disminuye la velocidad; rotationSpeed cambia qué tan
+     * rápido mira hacia la dirección de avance; jumpHeight eleva el salto; gravity negativa
+     * más grande hace caer más rápido. Cambiar el orden movimiento-gravedad altera la física.
+     */
     /// <summary>
     /// Controla el movimiento en 3D del personaje utilizando CharacterController.
     /// Soporta entrada con teclado (WASD y flechas), salto con espacio y gravedad realista.

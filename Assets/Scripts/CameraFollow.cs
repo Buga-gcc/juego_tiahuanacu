@@ -2,6 +2,12 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: mantiene la cámara detrás del jugador y suaviza su desplazamiento.
+     * Qué modificar: offset cambia distancia/altura; lookAtHeight cambia el punto al que mira;
+     * smoothSpeed alto sigue casi instantáneamente y bajo produce una cámara más flotante.
+     * LateUpdate evita que la cámara se adelante al movimiento calculado en Update.
+     */
     /// <summary>
     /// Controla la cámara en tercera persona siguiendo con suavidad al personaje (Player).
     /// Mantiene una distancia y ángulo óptimos para juegos de plataformas 3D.

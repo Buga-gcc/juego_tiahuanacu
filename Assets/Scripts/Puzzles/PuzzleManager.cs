@@ -5,6 +5,13 @@ using UnityEngine.UI;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: proximidad, apertura del panel, entradas, combinación, segundo puzzle,
+     * resolución, puerta y efectos. También suspende combate mientras el jugador lee/resuelve.
+     * Qué modificar: solution define respuesta correcta; interactRadius cambia alcance de E;
+     * enableSecondPuzzle añade otra ronda; transitionDelay y solvedBannerDuration cambian ritmo.
+     * Los índices de solution deben existir en symbolNames/symbolGlyphs o la UI será incorrecta.
+     */
     /// <summary>
     /// Acertijo interactivo reutilizable de "El misterio de Tiwanaku".
     ///
@@ -25,6 +32,17 @@ namespace CoinAdventure3D
     /// </summary>
     public class PuzzleManager : MonoBehaviour
     {
+        private const float CombatGraceDuration = 1.25f;
+        private static int openPuzzlePanels;
+        private static float combatResumeTime;
+
+        /// <summary>
+        /// Mientras un acertijo está abierto (y durante una breve gracia al cerrarlo),
+        /// los guardianes no pueden atacar ni causar daño.
+        /// </summary>
+        public static bool IsCombatSuppressed =>
+            openPuzzlePanels > 0 || Time.time < combatResumeTime;
+
         [Header("Identidad del acertijo")]
         [SerializeField] private string puzzleTitle = "MECANISMO DE LOS TRES CILINDROS";
 
@@ -113,6 +131,13 @@ namespace CoinAdventure3D
 
         /// <summary>Indica si el acertijo ya se ha resuelto.</summary>
         public bool IsSolved => isSolved;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void ResetCombatSafety()
+        {
+            openPuzzlePanels = 0;
+            combatResumeTime = 0f;
+        }
 
         private void Awake()
         {
@@ -249,7 +274,9 @@ namespace CoinAdventure3D
 
         private void OpenPanel()
         {
+            if (isPanelOpen) return;
             isPanelOpen = true;
+            openPuzzlePanels++;
             RefreshSlotLabels();
 
             if (panel != null)
@@ -265,7 +292,10 @@ namespace CoinAdventure3D
 
         private void ClosePanel()
         {
+            if (!isPanelOpen) return;
             isPanelOpen = false;
+            openPuzzlePanels = Mathf.Max(0, openPuzzlePanels - 1);
+            combatResumeTime = Mathf.Max(combatResumeTime, Time.time + CombatGraceDuration);
 
             if (panel != null)
             {
@@ -276,6 +306,14 @@ namespace CoinAdventure3D
             {
                 promptPanel.SetActive(isPlayerNear);
             }
+        }
+
+        private void OnDisable()
+        {
+            if (!isPanelOpen) return;
+            isPanelOpen = false;
+            openPuzzlePanels = Mathf.Max(0, openPuzzlePanels - 1);
+            combatResumeTime = Mathf.Max(combatResumeTime, Time.time + CombatGraceDuration);
         }
 
         private void HandlePanelInput(Keyboard keyboard)

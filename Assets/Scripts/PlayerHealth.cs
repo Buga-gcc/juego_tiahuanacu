@@ -3,6 +3,12 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: controla vidas, daño, caídas, respawn, invulnerabilidad y escudo.
+     * Qué modificar: maxLives cambia las oportunidades; invulnerabilityDuration controla
+     * cuánto tiempo no puede recibir otro golpe; fallThreshold define la altura de muerte;
+     * respawnPosition cambia el punto seguro. TakeDamage es la entrada común de todo daño.
+     */
     /// <summary>
     /// Gestiona las vidas del jugador, daño por obstáculos, caídas al vacío,
     /// reaparición (respawn), tiempo de invulnerabilidad y efectos visuales de impacto.
@@ -23,6 +29,9 @@ namespace CoinAdventure3D
 
         [Tooltip("Color de parpadeo visual al recibir daño.")]
         [SerializeField] private Color damageFlashColor = new Color(1f, 0.2f, 0.2f, 1f);
+
+        [Tooltip("Color del destello cuando el escudo ceremonial absorbe un golpe.")]
+        [SerializeField] private Color shieldFlashColor = new Color(0.15f, 1f, 0.9f, 1f);
 
         [Header("Caída y Reaparición")]
         [Tooltip("Coordenada Y por debajo de la cual el jugador es considerado caído del escenario.")]
@@ -53,7 +62,7 @@ namespace CoinAdventure3D
         {
             characterController = GetComponent<CharacterController>();
             playerMovement = GetComponent<PlayerMovement>();
-            playerRenderer = GetComponent<Renderer>();
+            playerRenderer = GetComponentInChildren<Renderer>();
 
             if (playerRenderer != null)
             {
@@ -96,6 +105,12 @@ namespace CoinAdventure3D
         public void TakeDamage(int amount = 1)
         {
             if (isDead || isInvulnerable || amount <= 0) return;
+
+            if (GameManager.Instance != null && GameManager.Instance.TryConsumeCeremonialShield())
+            {
+                invulnerabilityRoutine = StartCoroutine(ShieldAbsorbRoutine());
+                return;
+            }
 
             currentLives = Mathf.Max(0, currentLives - amount);
             Debug.Log($"[PlayerHealth] Daño recibido (-{amount}). Vidas restantes: {currentLives}/{maxLives}");
@@ -212,6 +227,27 @@ namespace CoinAdventure3D
                 playerMaterial.color = originalColor;
             }
 
+            isInvulnerable = false;
+            invulnerabilityRoutine = null;
+        }
+
+        private IEnumerator ShieldAbsorbRoutine()
+        {
+            isInvulnerable = true;
+            const float duration = 0.8f;
+            const float pulse = 0.1f;
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                if (playerMaterial != null) playerMaterial.color = shieldFlashColor;
+                yield return new WaitForSeconds(pulse);
+                if (playerMaterial != null) playerMaterial.color = originalColor;
+                yield return new WaitForSeconds(pulse);
+                elapsed += pulse * 2f;
+            }
+
+            if (playerMaterial != null) playerMaterial.color = originalColor;
             isInvulnerable = false;
             invulnerabilityRoutine = null;
         }

@@ -2,6 +2,11 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: representa trampas que dañan al PlayerHealth y opcionalmente giran.
+     * Qué modificar: damageAmount cambia vidas restadas; rotateObstacle activa movimiento;
+     * rotationSpeed cambia grados por segundo. El daño utiliza el mismo sistema de escudo.
+     */
     /// <summary>
     /// Representa un obstáculo peligroso en el escenario.
     /// Al colisionar con el jugador, le resta una vida mediante PlayerHealth.

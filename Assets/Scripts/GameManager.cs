@@ -8,6 +8,13 @@ using UnityEngine.InputSystem;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: estado central de la partida: chakanas, escudo, vidas, puzzles,
+     * puerta final, victoria, derrota, transición de nivel, créditos y reinicio.
+     * Qué modificar: chakanasPerShield cambia economía del escudo; completedDuration y
+     * nextLevelDuration cambian la transición; CanCompleteLevel define la regla de victoria.
+     * Es Singleton: los demás scripts usan GameManager.Instance para hablar con él.
+     */
     /// <summary>
     /// Administrador central del juego (GameManager).
     /// Controla la puntuación de chakanas, las vidas del jugador, la pantalla Game Over,
@@ -23,6 +30,12 @@ namespace CoinAdventure3D
 
         [Tooltip("Total de chakanas existentes en el nivel. Si es 0, se calcula automáticamente al iniciar.")]
         [SerializeField] private int totalCoins = 0;
+
+        [Header("Utilidad de Chakanas")]
+        [Tooltip("Chakanas necesarias para obtener un escudo ceremonial de un solo golpe.")]
+        [SerializeField] private int chakanasPerShield = 5;
+        [SerializeField] private int shieldCharge = 0;
+        [SerializeField] private bool hasCeremonialShield;
 
         [Header("Vidas del Jugador")]
         [Tooltip("Vidas restantes del jugador.")]
@@ -90,6 +103,9 @@ namespace CoinAdventure3D
         public int CurrentCoins => currentCoins;
         public int TotalCoins => totalCoins;
         public int CurrentLives => currentLives;
+        public int ShieldCharge => shieldCharge;
+        public int ChakanasPerShield => chakanasPerShield;
+        public bool HasCeremonialShield => hasCeremonialShield;
         public bool IsGameOver => isGameOver;
         public bool IsLevelComplete => isLevelComplete;
         public bool HasWon => hasWon;
@@ -169,6 +185,7 @@ namespace CoinAdventure3D
 
             RegisterRestartButtons();
 
+            PrepareShieldHud();
             UpdateUI();
             UpdateLivesUI();
         }
@@ -241,6 +258,7 @@ namespace CoinAdventure3D
             if (amount <= 0) return;
 
             currentCoins += amount;
+            AddShieldEnergy(amount);
             Debug.Log($"[GameManager] ¡Chakana recogida! Total: {currentCoins}/{totalCoins}");
 
             UpdateUI();
@@ -251,6 +269,38 @@ namespace CoinAdventure3D
             }
 
             CheckGateConditions();
+        }
+
+        private void AddShieldEnergy(int amount)
+        {
+            if (hasCeremonialShield) return;
+
+            chakanasPerShield = Mathf.Max(1, chakanasPerShield);
+            shieldCharge = Mathf.Min(chakanasPerShield, shieldCharge + amount);
+            if (shieldCharge < chakanasPerShield) return;
+
+            shieldCharge = 0;
+            hasCeremonialShield = true;
+            GameAudioManager.Play(GameAudioManager.Cue.ShieldEarned);
+            GameplayNotificationController.Show(
+                "ESCUDO CEREMONIAL OBTENIDO",
+                "El próximo golpe será absorbido.",
+                new Color(0.15f, 0.9f, 0.82f));
+        }
+
+        public bool TryConsumeCeremonialShield()
+        {
+            if (!hasCeremonialShield) return false;
+
+            hasCeremonialShield = false;
+            shieldCharge = 0;
+            GameAudioManager.Play(GameAudioManager.Cue.ShieldBreak);
+            GameplayNotificationController.Show(
+                "ESCUDO ACTIVADO",
+                "El golpe fue absorbido.",
+                new Color(0.15f, 0.9f, 0.82f), 1.6f);
+            UpdateUI();
+            return true;
         }
 
         /// <summary>
@@ -459,9 +509,13 @@ namespace CoinAdventure3D
         /// </summary>
         private void UpdateUI()
         {
-            string formattedText = totalCoins > 0
+            string chakanaText = totalCoins > 0
                 ? $"Chakanas: {currentCoins} / {totalCoins}"
                 : $"Chakanas: {currentCoins}";
+            string shieldText = hasCeremonialShield
+                ? "Escudo: ACTIVO  ◆"
+                : $"Escudo: {shieldCharge} / {Mathf.Max(1, chakanasPerShield)}";
+            string formattedText = $"{chakanaText}\n{shieldText}";
 
             if (scoreText != null)
             {
@@ -471,6 +525,30 @@ namespace CoinAdventure3D
             if (tmpScoreText != null)
             {
                 tmpScoreText.text = formattedText;
+            }
+        }
+
+        private void PrepareShieldHud()
+        {
+            if (scoreText != null)
+            {
+                scoreText.fontSize = Mathf.Min(scoreText.fontSize, 22);
+                scoreText.lineSpacing = 0.85f;
+                RectTransform panel = scoreText.transform.parent as RectTransform;
+                if (panel != null)
+                {
+                    panel.sizeDelta = new Vector2(Mathf.Max(340f, panel.sizeDelta.x), Mathf.Max(94f, panel.sizeDelta.y));
+                }
+            }
+
+            if (tmpScoreText != null)
+            {
+                tmpScoreText.fontSize = Mathf.Min(tmpScoreText.fontSize, 22f);
+                RectTransform panel = tmpScoreText.transform.parent as RectTransform;
+                if (panel != null)
+                {
+                    panel.sizeDelta = new Vector2(Mathf.Max(340f, panel.sizeDelta.x), Mathf.Max(94f, panel.sizeDelta.y));
+                }
             }
         }
 

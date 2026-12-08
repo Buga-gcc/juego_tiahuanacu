@@ -2,6 +2,12 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: anima y recoge una chakana, reproduce sonido y suma valor al GameManager.
+     * Qué modificar: rotationSpeed cambia giro; bobbingHeight/bobbingSpeed cambian flotación;
+     * coinValue carga más puntos/energía; collectionDelay retrasa la recogida. Desactivar el
+     * collider antes de sumar evita contabilizar dos veces la misma chakana.
+     */
     /// <summary>
     /// Chakana coleccionable en 3D (hereda el comportamiento de las antiguas monedas).
     /// Rota continuamente sobre su eje, flota suavemente y al ser tocada por el jugador

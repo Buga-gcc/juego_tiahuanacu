@@ -11,6 +11,12 @@ using UnityEngine.InputSystem;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: crea y controla menú principal, pausa, controles y selección visual.
+     * Qué modificar: ShellState define qué pantalla está activa; Time.timeScale=0 congela el
+     * gameplay durante menús y =1 lo reanuda. Cambiar sortingOrder altera qué UI queda encima.
+     * Los métodos de botones son públicos porque Unity los invoca desde eventos de interfaz.
+     */
     /// <summary>
     /// Controla la portada principal y el menú de pausa del juego.
     /// La interfaz se genera en tiempo de ejecución para conservar las escenas existentes.

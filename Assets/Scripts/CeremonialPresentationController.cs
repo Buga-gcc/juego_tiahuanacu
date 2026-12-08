@@ -6,6 +6,11 @@ using UnityEngine.SceneManagement;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: presenta transición entre niveles y créditos con estética ceremonial.
+     * Qué modificar: duraciones cambian ritmo; colores/tamaños de elementos cambian jerarquía;
+     * ReturnToTitle carga MainScene. Usa tiempo no escalado porque estas pantallas pausan juego.
+     */
     /// <summary>
     /// Presentación ceremonial para el cambio de capítulo y los créditos finales.
     /// Se construye en tiempo de ejecución para mantener el mismo aspecto en ambas escenas.

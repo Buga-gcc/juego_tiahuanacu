@@ -2,6 +2,12 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: anima el avatar por código usando velocidad y estado del jugador,
+     * sin depender de un Animator Controller. Mueve brazos, piernas y cuerpo proceduralmente.
+     * Qué modificar: strideLength cambia la amplitud del paso y fullSpeed define a qué
+     * velocidad se alcanza la animación máxima. Valores excesivos deforman el personaje.
+     */
     /// <summary>
     /// Anima por código el esqueleto del avatar: caminar/correr según la velocidad del Player,
     /// pose de salto en el aire y respiración en reposo. No necesita Animator ni clips.

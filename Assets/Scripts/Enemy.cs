@@ -3,6 +3,13 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: IA base de guardianes: patrulla, detecta bordes/paredes, daña por
+     * contacto y permite ser pisado. También instala variantes según el nombre del objeto.
+     * Qué modificar: moveSpeed/patrolDistance cambian recorrido; damageAmount cambia daño;
+     * canBeStomped decide si saltar encima lo derrota; stompBounceForce cambia el rebote.
+     * Los Raycast de Patrol impiden que el enemigo caiga o atraviese paredes.
+     */
     /// <summary>
     /// Enemigo que patrulla de un lado a otro del escenario y daña al jugador al tocarlo.
     /// Si el jugador le cae encima desde arriba, el enemigo muere y el jugador rebota.
@@ -46,6 +53,7 @@ namespace CoinAdventure3D
         private Vector3 startPosition;
         private int direction;
         private bool isDead;
+        private bool movementLocked;
         private Collider trigger;
 
         public bool IsDead => isDead;
@@ -75,11 +83,32 @@ namespace CoinAdventure3D
             {
                 trigger.isTrigger = true;
             }
+
+            InstallEnemySpecialization();
+        }
+
+        /// <summary>
+        /// Instala la variante correspondiente en cada carga de escena.
+        /// Se hace desde Awake para funcionar también con Domain Reload desactivado.
+        /// </summary>
+        private void InstallEnemySpecialization()
+        {
+            if ((name == "Guardian_Spiky_1" || name == "Guardian_Spiky_2") &&
+                GetComponent<RangedSentinel>() == null)
+            {
+                gameObject.AddComponent<RangedSentinel>();
+            }
+
+            if ((name == "Guardian_3" || name == "Guardian_5") &&
+                GetComponent<StoneGuardian>() == null)
+            {
+                gameObject.AddComponent<StoneGuardian>();
+            }
         }
 
         private void Update()
         {
-            if (isDead) return;
+            if (isDead || PuzzleManager.IsCombatSuppressed) return;
 
             Patrol();
         }
@@ -90,6 +119,8 @@ namespace CoinAdventure3D
 
         private void Patrol()
         {
+            if (movementLocked) return;
+
             float minX = useCustomPatrolLimits
                 ? minPatrolX
                 : startPosition.x - patrolDistance;
@@ -153,6 +184,11 @@ namespace CoinAdventure3D
             canBeStomped = stompable;
         }
 
+        public void SetMovementLocked(bool locked)
+        {
+            movementLocked = locked;
+        }
+
         private void OnTriggerEnter(Collider other)
         {
             TryHitPlayer(other);
@@ -165,7 +201,7 @@ namespace CoinAdventure3D
 
         private void TryHitPlayer(Collider other)
         {
-            if (isDead) return;
+            if (isDead || PuzzleManager.IsCombatSuppressed) return;
 
             PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
             if (playerHealth == null) return;
@@ -183,7 +219,15 @@ namespace CoinAdventure3D
                     playerMovement.Bounce(stompBounceForce);
                 }
 
-                Die();
+                StoneGuardian stoneGuardian = GetComponent<StoneGuardian>();
+                if (stoneGuardian != null)
+                {
+                    stoneGuardian.ReceiveStomp();
+                }
+                else
+                {
+                    Die();
+                }
             }
             else
             {

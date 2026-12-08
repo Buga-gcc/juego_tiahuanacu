@@ -1703,6 +1703,14 @@ namespace CoinAdventure3D.Editor
 
             Enemy enemy = enemyGo.AddComponent<Enemy>();
             enemy.Configure(speed, patrolDistance, direction, stompable);
+            if (!stompable)
+            {
+                enemyGo.AddComponent<RangedSentinel>();
+            }
+            else if (name == "Guardian_3" || name == "Guardian_5")
+            {
+                enemyGo.AddComponent<StoneGuardian>();
+            }
 
             Material bodyMaterial = stompable ? mats.Andesite : mats.Danger;
 
@@ -2245,10 +2253,10 @@ namespace CoinAdventure3D.Editor
             coinPanelRect.anchorMax = new Vector2(0f, 1f);
             coinPanelRect.pivot = new Vector2(0f, 1f);
             coinPanelRect.anchoredPosition = new Vector2(30f, -30f);
-            coinPanelRect.sizeDelta = new Vector2(300f, 65f);
+            coinPanelRect.sizeDelta = new Vector2(340f, 94f);
 
             coinText = CreateText(coinPanelGo.transform, "CoinText", $"Chakanas: 0 / {totalCoins}",
-                24, new Color(1.0f, 0.85f, 0.15f), TextAnchor.MiddleCenter);
+                22, new Color(1.0f, 0.85f, 0.15f), TextAnchor.MiddleCenter);
 
             // --- Contador de vidas (arriba a la derecha) ---
             GameObject livesPanelGo = CreatePanel(canvasGo.transform, "LivesPanel", new Color(0.05f, 0.05f, 0.08f, 0.75f));

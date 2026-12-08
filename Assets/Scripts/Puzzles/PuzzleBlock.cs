@@ -3,6 +3,11 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: una pieza/cilindro del acertijo; guarda estado y anima cada rotación.
+     * Qué modificar: turnDuration cambia suavidad; degreesPerStep cambia ángulo por opción;
+     * stateCount cambia cantidad de símbolos. Rotate avanza estado y Update interpola el giro.
+     */
     /// <summary>
     /// Piedra giratoria de un acertijo. Cada giro de 90° avanza un estado (0..3).
     /// Es un componente reutilizable: cualquier acertijo puede colocar varias piedras

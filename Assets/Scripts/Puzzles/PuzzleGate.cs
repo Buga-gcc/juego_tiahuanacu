@@ -3,6 +3,12 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: abre la puerta de piedra con movimiento, vibración, luces y runas.
+     * Qué modificar: openOffset indica destino; openDuration cambia velocidad; rumbleAmplitude
+     * cambia temblor; runeLightIntensity cambia brillo. Al terminar se desactiva el collider
+     * para permitir el paso del jugador.
+     */
     /// <summary>
     /// Puerta de piedra accionada por un acertijo. Desciende lentamente, vibra,
     /// enciende sus runas y desactiva sus colisionadores al terminar.

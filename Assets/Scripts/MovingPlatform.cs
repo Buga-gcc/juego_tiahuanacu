@@ -3,6 +3,12 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: desplaza una plataforma entre pointA y pointB y transporta al jugador.
+     * Qué modificar: separar los puntos alarga el recorrido; speed cambia velocidad.
+     * El cálculo del delta es importante: si se elimina, la plataforma se mueve pero el
+     * personaje resbala porque no recibe el desplazamiento adicional.
+     */
     /// <summary>
     /// Plataforma que se desplaza de ida y vuelta entre dos puntos.
     /// Arrastra con ella a los jugadores que estén encima, de modo que se puede

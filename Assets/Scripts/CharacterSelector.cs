@@ -2,6 +2,11 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: guarda el personaje seleccionado y activa únicamente su modelo visual.
+     * Qué modificar: cambiar el índice Selected elige otro avatar; cambiar la lista de avatares
+     * altera las opciones disponibles. El movimiento sigue perteneciendo al mismo Player raíz.
+     */
     /// <summary>
     /// Muestra en el Player solo el avatar elegido. La elección se guarda en PlayerPrefs
     /// para que se mantenga al cambiar de nivel, reiniciar o volver a abrir el juego.

@@ -4,6 +4,13 @@ using UnityEngine;
 
 namespace CoinAdventure3D
 {
+    /* GUÍA PARA EXPONER
+     * Responsabilidad: concentra música y efectos, genera sonidos provisionales y conserva
+     * volúmenes. Cue es el catálogo que utilizan los demás sistemas.
+     * Qué modificar: musicVolume/sfxVolume cambian mezcla inicial; BuildClips cambia timbre,
+     * frecuencia y duración; Play es 2D y PlayAt es espacial 3D. Alterar SampleRate cambia
+     * calidad y memoria de todos los sonidos sintetizados.
+     */
     /// <summary>
     /// Sistema central de audio. Genera efectos provisionales en memoria, separa ambiente/SFX
     /// y conserva los volúmenes elegidos para poder sustituir los clips sin cambiar el gameplay.
@@ -20,6 +27,13 @@ namespace CoinAdventure3D
             Pickup,
             Damage,
             Checkpoint,
+            ShieldEarned,
+            ShieldBreak,
+            SentinelCharge,
+            SentinelShoot,
+            SentinelImpact,
+            StoneGuardianCrack,
+            StoneGuardianBreak,
             EnemyDefeated,
             GateOpen,
             Milestone,
@@ -162,6 +176,13 @@ namespace CoinAdventure3D
             clips[Cue.Pickup] = CreateTone("Chakana_Pickup", 0.11f, 880f, 1320f, Waveform.Sine, 0.42f);
             clips[Cue.Damage] = CreateTone("Player_Damage", 0.22f, 190f, 82f, Waveform.Saw, 0.34f);
             clips[Cue.Checkpoint] = CreateSequence("Checkpoint", new[] { 392f, 523.25f, 659.25f }, 0.12f, 0.32f);
+            clips[Cue.ShieldEarned] = CreateSequence("Ceremonial_Shield_Earned", new[] { 440f, 554.37f, 659.25f, 880f }, 0.11f, 0.3f);
+            clips[Cue.ShieldBreak] = CreateTone("Ceremonial_Shield_Break", 0.28f, 720f, 185f, Waveform.Triangle, 0.38f);
+            clips[Cue.SentinelCharge] = CreateTone("Sentinel_Charge", 0.7f, 150f, 620f, Waveform.Sine, 0.2f);
+            clips[Cue.SentinelShoot] = CreateStoneScrape("Sentinel_Shoot", 0.2f, 0.5f);
+            clips[Cue.SentinelImpact] = CreateRumble("Sentinel_Impact", 0.18f, 0.28f);
+            clips[Cue.StoneGuardianCrack] = CreateStoneScrape("Stone_Guardian_Crack", 0.3f, 0.58f);
+            clips[Cue.StoneGuardianBreak] = CreateRumble("Stone_Guardian_Break", 0.52f, 0.46f);
             clips[Cue.EnemyDefeated] = CreateTone("Enemy_Defeated", 0.16f, 330f, 120f, Waveform.Square, 0.25f);
             clips[Cue.GateOpen] = CreateRumble("Gate_Open", 0.75f, 0.32f);
             clips[Cue.Milestone] = CreateSequence("Milestone", new[] { 523.25f, 659.25f, 783.99f }, 0.15f, 0.36f);
